@@ -1,0 +1,17 @@
+{
+  "name": "skylight-dental-centre",
+  "version": "1.0.0",
+  "description": "Single-file dental website with a sculpted Three.js molar",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  },
+  "private": true
+}
