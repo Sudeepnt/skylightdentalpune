@@ -36,6 +36,8 @@ function openContact(mode, treatment) {
   const detail = document.getElementById('treatment-detail');
   detail.replaceChildren();
   if (treatment) { const p = document.createElement('p'); p.textContent = treatmentCopy[treatment][1]; detail.append(p); }
+  document.querySelector('#appointment-form [name="service"]').value = treatment || 'General consultation';
+  document.getElementById('booking-status').textContent = 'Your request opens in WhatsApp for you to send. The clinic will confirm your appointment.';
   dialog.showModal(); document.body.classList.add('modal-open');
 }
 document.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => openContact('book')));
@@ -44,6 +46,51 @@ document.querySelectorAll('[data-treatment]').forEach(b => b.addEventListener('c
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => document.body.classList.remove('modal-open'));
 dialog.addEventListener('click', e => { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close(); });
+
+const appointmentForm=document.getElementById('appointment-form');
+const localDate=new Date();
+appointmentForm.elements.date.min=`${localDate.getFullYear()}-${String(localDate.getMonth()+1).padStart(2,'0')}-${String(localDate.getDate()).padStart(2,'0')}`;
+appointmentForm.addEventListener('submit',e=>{
+  e.preventDefault(); if(!appointmentForm.reportValidity()) return;
+  const fields=new FormData(appointmentForm);
+  const message=`Hello Skylight Dental Centre, I’d like to request an appointment.\n\nName: ${fields.get('name').trim()}\nCare: ${fields.get('service')}\nPreferred date: ${fields.get('date')}\nPreferred time: ${fields.get('time')}\n\nPlease confirm availability. Thank you.`;
+  window.open('https://wa.me/917875954448?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
+  document.getElementById('booking-status').textContent='Continue in WhatsApp to send your request. Your visit is booked only after the clinic confirms.';
+});
+
+// Native range inputs provide keyboard operation; pointer capture adds precise
+// mouse, pen and touch dragging over the whole before/after photograph.
+document.querySelectorAll('.comparison').forEach(comparison=>{
+  const range=comparison.querySelector('input');
+  const update=value=>{value=Math.max(0,Math.min(100,Number(value)));range.value=String(value);comparison.style.setProperty('--split',value+'%');range.setAttribute('aria-valuetext',`${Math.round(value)} percent before, ${100-Math.round(value)} percent after`);};
+  range.addEventListener('input',()=>update(range.value));
+  const move=e=>{const rect=comparison.getBoundingClientRect();update((e.clientX-rect.left)/rect.width*100);};
+  comparison.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();range.focus({preventScroll:true});comparison.setPointerCapture(e.pointerId);move(e);});
+  comparison.addEventListener('pointermove',e=>{if(comparison.hasPointerCapture(e.pointerId))move(e);});
+  comparison.addEventListener('pointerup',e=>{if(comparison.hasPointerCapture(e.pointerId))comparison.releasePointerCapture(e.pointerId);});
+  comparison.parentElement.querySelectorAll('[data-show]').forEach(button=>button.addEventListener('click',()=>update(button.dataset.show==='before'?100:0)));
+});
+const caseDialog=document.getElementById('case-dialog');
+document.querySelector('.expand-case').addEventListener('click',()=>{caseDialog.showModal();document.body.classList.add('modal-open');});
+document.querySelector('.case-close').addEventListener('click',()=>caseDialog.close());
+caseDialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));
+const gallery=JSON.parse(document.getElementById('gallery-data').textContent);
+const photoDialog=document.getElementById('photo-dialog');
+let photoIndex=0;
+function showPhoto(index){
+  photoIndex=(index+gallery.length)%gallery.length;
+  const item=gallery[photoIndex];
+  const image=document.getElementById('lightbox-image');image.src=item.src;image.alt=item.alt;
+  document.getElementById('photo-title').textContent=item.title;
+  document.getElementById('photo-count').textContent=`${photoIndex+1} / ${gallery.length}`;
+}
+document.querySelectorAll('.gallery-open').forEach(button=>button.addEventListener('click',()=>{showPhoto(Number(button.dataset.gallery));photoDialog.showModal();document.body.classList.add('modal-open');}));
+document.getElementById('photo-previous').addEventListener('click',()=>showPhoto(photoIndex-1));
+document.getElementById('photo-next').addEventListener('click',()=>showPhoto(photoIndex+1));
+document.querySelector('.photo-close').addEventListener('click',()=>photoDialog.close());
+photoDialog.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();showPhoto(photoIndex+1);}if(e.key==='ArrowLeft'){e.preventDefault();showPhoto(photoIndex-1);}});
+photoDialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));
+for(const modal of [photoDialog,caseDialog])modal.addEventListener('click',e=>{const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();});
 
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
   document.documentElement.classList.add('js-motion');

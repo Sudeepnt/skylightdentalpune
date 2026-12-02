@@ -21,6 +21,11 @@ catch {
 const js=await build({absWorkingDir:process.cwd(),entryPoints:['src/main.js'],bundle:true,minify:true,write:false,format:'iife',target:['es2020'],legalComments:'inline'});
 const css=await transform(await readFile('src/styles.css','utf8'),{loader:'css',minify:true});
 let html=await readFile('src/index.html','utf8');
+const embeddedAssets=new Map();
+for(const match of html.matchAll(/asset:([a-z-]+)/g)) {
+  if(!embeddedAssets.has(match[1])) embeddedAssets.set(match[1],'data:image/webp;base64,'+(await readFile('assets/'+match[1]+'.webp')).toString('base64'));
+}
+html=html.replace(/asset:([a-z-]+)/g,(_,name)=>embeddedAssets.get(name));
 html=html.replace('/* INLINE_FONTS */',()=>fontCSS).replace('/* INLINE_STYLES */',()=>css.code).replace('/* INLINE_SCRIPT */',()=>js.outputFiles[0].text.replaceAll('</script','<\\/script'));
 const notices=await readFile('THIRD-PARTY-LICENSES.txt','utf8');
 html=html.replace('</body>',()=>'<script type="application/json" id="third-party-licenses">'+JSON.stringify(notices).replaceAll('<','\\u003c')+'</script></body>');
