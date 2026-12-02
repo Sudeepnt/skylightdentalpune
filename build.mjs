@@ -30,4 +30,7 @@ html=html.replace('/* INLINE_FONTS */',()=>fontCSS).replace('/* INLINE_STYLES */
 const notices=await readFile('THIRD-PARTY-LICENSES.txt','utf8');
 html=html.replace('</body>',()=>'<script type="application/json" id="third-party-licenses">'+JSON.stringify(notices).replaceAll('<','\\u003c')+'</script></body>');
 await writeFile('dist/index.html',html);
+// Vercel's default Other preset expects public/ unless output settings are changed.
+await mkdir('public',{recursive:true});
+await writeFile('public/index.html',html);
 console.log(`Built single-file website: ${Math.round(Buffer.byteLength(html)/1024)} KiB. Fonts, Three.js, graphics and styles are embedded.`);
