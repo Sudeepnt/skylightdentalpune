@@ -260,3 +260,7 @@ body.modal-open .contact-dock{visibility:hidden;pointer-events:none}
 @media(max-width:520px){#contact-dialog{overflow-y:auto;overscroll-behavior:contain;padding-top:75px;scroll-padding-top:74px}#contact-dialog .dialog-close{position:sticky;top:12px;float:right;margin-top:-61px;margin-right:-12px;z-index:5;background:#fff;box-shadow:0 0 0 6px #fff}#contact-dialog>#dialog-eyebrow{position:sticky;top:14px;z-index:4;width:max-content;margin:0 48px 15px 0;padding:4px 0;background:#fff}#contact-dialog>#dialog-title{scroll-margin-top:72px}}
 .topline>.container{min-height:23px}
 @media(max-width:800px){.topline>.container{min-height:20px}}
+/* Compact the main white navigation bar, while keeping the logo and controls clear. */
+.nav{height:70px}
+@media(max-width:800px){.nav{height:56px}}
+@media(max-width:520px){.nav{height:51px}.brand>span:last-child{font-size:25px}.brand-icon svg{width:25px;height:31px}.brand small{margin-top:3px}}
