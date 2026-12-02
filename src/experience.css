@@ -247,3 +247,10 @@ body.modal-open .contact-dock{visibility:hidden;pointer-events:none}
   .scroll-ready .tour-description p:not(.eyebrow){font-size:.9rem;line-height:1.7}
   .scroll-ready .tour-description .eyebrow{font-size:.55rem!important}
 }
+.brand-intro{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f4f7f8;color:#2f6690;pointer-events:none;animation:intro-away .55s ease 1.55s forwards}
+.brand-intro-mark{width:68px;height:74px;opacity:0;transform:translateY(35px) scale(.72);animation:tooth-arrive .8s cubic-bezier(.2,.8,.2,1) .15s forwards}
+.brand-intro-mark svg{width:100%;height:100%;fill:none;stroke:#2f6690;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand-intro>span{font:400 42px/1 var(--serif);letter-spacing:-.06em;opacity:0;animation:word-arrive .5s ease .55s forwards}
+.brand-intro>small{font-size:10px;letter-spacing:.22em;margin-top:10px;opacity:0;animation:word-arrive .45s ease .72s forwards}
+@keyframes tooth-arrive{to{opacity:1;transform:translateY(0) scale(1)}}@keyframes word-arrive{to{opacity:1}}@keyframes intro-away{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.brand-intro{display:none}}
