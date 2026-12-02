@@ -329,12 +329,15 @@ try {
   const hero=document.querySelector('.hero');
   const resetPointer=()=>{px=0;py=0;};
   hero.addEventListener('pointermove',e=>{
-    if(e.pointerType==='touch'||reducedMotion.matches||manualPause||calmPause)return;
-    const rect=hero.getBoundingClientRect();
-    px=THREE.MathUtils.clamp((e.clientX-rect.left)/rect.width*2-1,-1,1);
-    py=THREE.MathUtils.clamp((e.clientY-rect.top)/rect.height*2-1,-1,1);
+    if(reducedMotion.matches||manualPause||calmPause)return;
+    const rect=e.pointerType==='touch'?stage.getBoundingClientRect():hero.getBoundingClientRect();
+    const width=e.pointerType==='touch'?rect.width:rect.width;
+    const height=e.pointerType==='touch'?rect.height:rect.height;
+    px=THREE.MathUtils.clamp((e.clientX-rect.left)/width*2-1,-1,1);
+    py=THREE.MathUtils.clamp((e.clientY-rect.top)/height*2-1,-1,1);
   },{passive:true});
   hero.addEventListener('pointerleave',resetPointer);
+  stage.addEventListener('pointerup',()=>{if(matchMedia('(pointer:coarse)').matches)setTimeout(resetPointer,450);});
   window.addEventListener('blur',resetPointer);
   const visibilityObserver=new IntersectionObserver(es=>{visible=es[0].isIntersecting;},{threshold:0});visibilityObserver.observe(stage);
   document.addEventListener('visibilitychange',()=>{last=0;});
