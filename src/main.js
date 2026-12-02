@@ -187,12 +187,20 @@ function fitTourPanel(){
 }
 function updateTourFromScroll(){
   tourScrollFrame=0;
+  if(innerWidth<=800)return;
   const progress=THREE.MathUtils.clamp((tourTop-tourTrack.getBoundingClientRect().top)/tourTravel,0,1);
   selectRoom(Math.round(progress*(tourTabs.length-1)));
 }
 function configureTour(){
   tourTop=document.querySelector('.header').getBoundingClientRect().height+16;
   const mobile=innerWidth<=800;
+  if(mobile){
+    tourTrack.classList.remove('scroll-ready');
+    tourTrack.style.removeProperty('--tour-panel-height');
+    tourTrack.style.removeProperty('--tour-travel');
+    tourTrack.style.removeProperty('--tour-image-height');
+    return;
+  }
   const available=innerHeight-tourTop-(mobile?106:90);
   const imageHeight=Math.max(150,available-(mobile?280:155));
   tourTravel=Math.max(380,innerHeight*.65)*(tourTabs.length-1);
@@ -205,6 +213,7 @@ function configureTour(){
 }
 function chooseRoom(index){
   selectRoom(index);
+  if(innerWidth<=800)return;
   const start=scrollY+tourTrack.getBoundingClientRect().top-tourTop;
   window.scrollTo({top:start+tourTravel*index/(tourTabs.length-1),behavior:reducedMotion.matches?'instant':'smooth'});
 }
