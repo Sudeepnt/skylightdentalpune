@@ -28,7 +28,7 @@ Source checked 2 December 2026: https://share.google/rTUgECoDaGjJ9WEht
 Google listed 5.0 and 27 reviews. Three short review excerpts are attributed and
 linked to the listing. The separate 197-patient/100%-recommend figures and the
 19-years/14-specialist-years experience, consultation fee and hours come from
-the supplied brief. Those experience figures should be reviewed over time.
+the supplied brief; recommendation figures are labelled for Dr. Akash. Those experience figures should be reviewed over time.
 
 The photography is sourced from the business listing supplied by the user.
 Clinic-owned reception, consultation and treatment-room photographs are included.
@@ -53,3 +53,23 @@ The tooth has an immediate fallback/resting frame, a pause control and a
 THIRD-PARTY SOFTWARE
 Three.js: MIT license, included in THIRD-PARTY-LICENSES.txt.
 Fraunces and DM Sans: SIL Open Font License, included in the same file.
+
+REFERENCE-LED PATIENT EXPERIENCE UPDATE
+All twelve supplied references were visited and compared. The decisions and
+coverage of the twenty requested content areas are recorded in
+research/reference-review.txt.
+
+The site now includes four concern choices, a voluntary quiet-moment interaction
+that pauses the tooth, six treatment guides with recovery/follow-up questions,
+a first-visit sequence and consultation/estimate explanation, a five-stop photo
+walkthrough, an expanded source-based case story, comfort/hygiene questions,
+social links, and a persistent clinic contact dock.
+
+Treatment and tour tabs support pointer selection, arrow keys, Home and End.
+Treatment selection carries into the appointment form. An optional comfort
+preference is included only in the visitor's own WhatsApp request.
+
+Dr. Akash's professional portrait is sourced from his SmileBay Kids profile.
+His 2019 Advanced Implantology diploma at CIIOMFI, France is described in his
+professional biography at The White Arch. Source references are in
+assets/sources.json and research/reference-review.txt.

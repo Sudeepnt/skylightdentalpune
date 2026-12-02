@@ -1,0 +1,146 @@
+SKYLIGHT DENTAL CENTRE — REFERENCE REVIEW & DESIGN DECISIONS
+Reviewed 2 December 2026. All twelve supplied URLs were visited in the browser.
+The website adapts their useful patterns to Skylight's brand, real images and facts.
+
+1. SLOBODIAN DENTAL — TREATMENT CLARITY
+https://slobodiandental.com/all-on-4/
+Observed: a concern-led specialist introduction, visible training, a staged treatment
+process, practical questions, cost discussion and realistic treatment timing.
+Applied: each Skylight treatment guide explains its purpose, assessment, journey,
+recovery, follow-up and useful consultation questions. Estimates remain individual.
+
+2. ATELIER DENTAL — HUMANITY AND EDITORIAL SPACE
+https://atelierdental.com.au/
+Observed: restrained serif type, generous spacing, real people and clinic images,
+family-practice introduction, straightforward service discovery.
+Applied: serif hierarchy, a real consultation scene, verified doctor portrait,
+clear co-founder profiles and a more deliberate image/text rhythm.
+
+3. DENTIST ON MADISON — DOCTOR-LED TRUST & CONTACT ACCESS
+https://dentistonmadison.com/
+Observed: a strong doctor portrait, editorial typography, conspicuous credentials,
+clear service groups and a persistent contact/navigation dock.
+Applied: doctor portrait and verified training, a prominent Google review link,
+and a persistent Call / WhatsApp / Directions / Book dock beyond the hero.
+
+4. BRUSH SEATTLE — A SIMPLE WAY INTO CARE
+https://www.brushseattle.com/
+Observed: approachable people, review proof beside the main action, benefit-led
+service introduction and a simple appointment-to-care sequence.
+Applied: patient-concern entry points, review proof near booking and a first-visit
+sequence. Other clinics' amenities, technologies and treatments are not claimed.
+
+5. SMILE STUDIO OF MIDTOWN — READABLE SERVICE DISCOVERY
+https://www.smilestudiomidtown.com/
+Observed: confident type, blue-led identity, doctor experience, service navigation,
+written testimonials and clear patient/financial information groupings.
+Applied: a clearer treatment explorer, stronger content hierarchy, genuine reviews,
+and consultation/estimate information next to first-visit guidance.
+
+6. ORBIX STUDIO — ORGANISATION AROUND PATIENT INTENT
+https://www.orbix.studio/blogs/dental-website-examples
+Observed: a design roundup stressing authentic practice identity, provider
+visibility, patient concerns, direct booking and useful treatment pathways.
+Applied: a concern selector and an evidence-led content audit; photos and facts
+come from Skylight's sources, rather than the example practices.
+
+7. LAVA DENTAL — EXPERIENCE BEFORE ARRIVAL
+https://lavadental.lv/en
+Observed: immersive presentation, a calm atmosphere, direct access to team,
+portfolio, prices and FAQs, with detailed descriptions of the visit experience.
+Applied: a guided walkthrough of Skylight's actual rooms and an expanded comfort
+conversation. No unverified concierge, entertainment or equipment claims are added.
+
+8. MOUNTAINEER DENTAL — REAL PEOPLE AND LOCAL PERSONALITY
+https://www.mountaineerdental.com/
+Observed: practice/team imagery, a strong local identity, a personal narrative
+and a relaxed visual progression through the experience.
+Applied: genuine clinic photography, the Range Hills location, clearer arrival
+information and a first-visit sequence grounded in patient questions.
+
+9. SMILE & COMPANY — THE PRACTICE AS A PLACE
+https://www.smileandcompany.com/
+Observed: large-scale practice imagery, an experience-led presentation, strong
+appointment access and an emphasis on the atmosphere of the actual practice.
+Applied: a large interactive room tour and prominent appointment access.
+The tour is accurately described as a photo walkthrough, not a video or 360 tour.
+
+10. SUMMIT DENTAL STUDIO — SERVICES EXPLAINED THROUGH PATIENT NEEDS
+https://www.summit-dentalstudio.com/
+Observed: distinctive practice photography, a personal tone, treatment descriptions
+framed around whom they help, patient stories and a clear contact path.
+Applied: a 'Who might this help?' section for every treatment, a more detailed
+source-based case story and directly accessible next steps.
+
+11. CANARY DENTAL — ANXIETY ACKNOWLEDGED, NEEDS MADE SIMPLE
+https://canarydental.ca/
+Observed: review proof in the hero, everyday language, services grouped by intent,
+anxiety addressed directly, first-visit explanation, FAQs and social links.
+Applied: four concern choices, optional comfort preferences in appointment
+requests, first-visit/fee clarity, comfort questions and real social destinations.
+
+12. HUSHBAY / 3D DENTAL CONCEPT — INTERACTION WITH A PURPOSE
+https://dentist-template-website.vercel.app/#s1
+Observed: a 3D tooth tied to a calming interaction, concern selection and a
+chapter-led patient journey. The concept was accessible in the browser even
+though the text-fetch tool could not retrieve it.
+Applied: an optional quiet-moment interaction that pauses the porcelain molar,
+and a simple path from concern to care. Skylight keeps its sculpted clinical
+molar and actual contact paths; no fictional appointment inventory is displayed.
+
+COVERAGE OF THE TWENTY CONTENT AREAS
+1. Google rating and review count beside booking; three genuine review excerpts.
+2. Written testimonials present. No verified patient-testimonial video was available.
+3. Both doctors profiled; verified portrait of Dr. Akash. Dr. Deepa's full biography
+   and a separately attributable portrait remain for the clinic to supply.
+4. BDS, MDS, IPS membership and verified advanced implantology training included.
+5. Supplied 19-year practice / 14-year specialist experience retained. No unverified
+   clinic founding date is invented.
+6. Professional membership/training included. No unsupported award claims.
+7. Actual patient-family before/after photographs with working comparison controls.
+8. Expanded case story distinguishes the public account from unknown technique.
+9. Six substantive treatment guides with pointer and keyboard navigation.
+10. Recovery and follow-up discussion in every guide; questions to ask before care.
+11. Five-stop guided photo walkthrough plus six-image enlarged photo viewer.
+12. Hygiene, preparation and comfort questions; no unverified sterilisation badge.
+13. A first-visit sequence from arranging the visit to understanding a plan.
+14. Rs 500 consultation shown, with prompts to confirm inclusions and other charges.
+15. Guidance on understanding an individual estimate; no invented procedure prices.
+16. Working phone, WhatsApp and appointment-request form. No clinic email was
+    verified, so no email address is invented. Form messages are sent by visitors
+    in WhatsApp and availability is confirmed by the clinic.
+17. Address, map, directions and the Prakash Stores landmark retained.
+18. Mon-Sat 10am-8pm hours from the brief; emergency availability confirmed by call.
+19. Expanded native FAQ disclosures.
+20. Facebook, Instagram and Google Business destinations included.
+
+FACT AND ASSET SOURCES
+Clinic listing, phone, location, room photographs and patient-family case photos:
+https://share.google/rTUgECoDaGjJ9WEht
+Dr. Akash's public professional portrait:
+https://smilebaykids.com/dr-akash-shetty/
+Advanced implantology diploma, institution and 2019 training:
+https://www.thewhitearch.com/prosthodontics/dr-akash-shetty/koregaon-park-pune/1839
+The supplied brief remains the source for 197 recommendations / 100% recommendation;
+these figures are labelled for Dr. Akash, separately from the clinic's Google reviews.
+
+Primary patient-information sources used for general educational guide content:
+https://www.mouthhealthy.org/all-topics-a-z/implants
+https://www.nhs.uk/tests-and-treatments/dentures/
+https://www.nhs.uk/tests-and-treatments/braces/
+https://www.nhs.uk/conditions/temporomandibular-disorder-tmd/
+
+VERIFICATION
+Browser-reviewed every supplied reference, including the interactive 3D concept.
+Rendered layouts checked at desktop widths 1280 and 1440, and phone widths
+390 and 320; document width matched the viewport without horizontal overflow.
+All six treatment selections and five room selections updated their panels.
+Arrow-key / End navigation verified for treatment and room tabs, including 320px.
+Concern choices changed guidance and routed to the relevant care / visit sections.
+Treatment-specific booking and the nervous-patient comfort preference prefilled
+the WhatsApp request form correctly. Empty required fields blocked submission.
+The enlarged case story, image viewer, quiet-moment phase changes and WebGL molar
+were observed in the browser. A fresh main-page browser check had no console
+errors or warnings. Reduced-motion support was checked in source; OS-level
+reduced-motion emulation was not available in the browser tools.
+No WhatsApp request or external message was sent during verification.

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { careGuides, concerns } from './care.js';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const navToggle = document.querySelector('.menu-button');
@@ -28,19 +29,21 @@ const treatmentCopy = {
   'TMJ therapy': ['Start by understanding your jaw discomfort.', 'Discuss symptoms such as jaw pain, clicking or difficulty opening your mouth. An examination helps your dentist consider possible causes and appropriate next steps.'],
   'Restorative care': ['Preserve what makes your smile yours.', 'An examination can identify worn, damaged or decayed teeth. Discuss suitable repairs and a practical plan for protecting your oral health.']
 };
-function openContact(mode, treatment) {
-  document.getElementById('dialog-eyebrow').textContent = treatment ? 'EXPLORE YOUR CARE' : mode === 'whatsapp' ? 'LET’S START A CONVERSATION' : 'YOUR FIRST STEP';
+function openContact(mode, treatment, comfort = '') {
+  const treatmentInfo = treatmentCopy[treatment];
+  document.getElementById('dialog-eyebrow').textContent = treatmentInfo ? 'EXPLORE YOUR CARE' : mode === 'whatsapp' ? 'LET’S START A CONVERSATION' : 'YOUR FIRST STEP';
   const title = document.getElementById('dialog-title');
-  title.textContent = treatment || 'Let’s talk about your smile.';
-  document.getElementById('dialog-description').textContent = treatment ? treatmentCopy[treatment][0] : mode === 'whatsapp' ? 'Have a question for the team? Contact the clinic directly on WhatsApp.' : 'Your ₹500 consultation is a chance to discuss your concerns and understand the next step.';
+  title.textContent = treatmentInfo ? treatment : 'Let’s talk about your smile.';
+  document.getElementById('dialog-description').textContent = treatmentInfo ? treatmentInfo[0] : mode === 'whatsapp' ? 'Have a question for the team? Contact the clinic directly on WhatsApp.' : 'Your ₹500 consultation is a chance to discuss your concerns and understand the next step.';
   const detail = document.getElementById('treatment-detail');
   detail.replaceChildren();
-  if (treatment) { const p = document.createElement('p'); p.textContent = treatmentCopy[treatment][1]; detail.append(p); }
+  if (treatmentInfo) { const p = document.createElement('p'); p.textContent = treatmentInfo[1]; detail.append(p); }
   document.querySelector('#appointment-form [name="service"]').value = treatment || 'General consultation';
+  document.querySelector('#appointment-form [name="comfort"]').value = comfort;
   document.getElementById('booking-status').textContent = 'Your request opens in WhatsApp for you to send. The clinic will confirm your appointment.';
   dialog.showModal(); document.body.classList.add('modal-open');
 }
-document.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => openContact('book')));
+document.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => openContact('book', b.dataset.care, b.dataset.comfort || '')));
 document.querySelectorAll('[data-whatsapp]').forEach(b => b.addEventListener('click', () => openContact('whatsapp')));
 document.querySelectorAll('[data-treatment]').forEach(b => b.addEventListener('click', () => openContact('treatment', b.dataset.treatment)));
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
@@ -53,7 +56,8 @@ appointmentForm.elements.date.min=`${localDate.getFullYear()}-${String(localDate
 appointmentForm.addEventListener('submit',e=>{
   e.preventDefault(); if(!appointmentForm.reportValidity()) return;
   const fields=new FormData(appointmentForm);
-  const message=`Hello Skylight Dental Centre, I’d like to request an appointment.\n\nName: ${fields.get('name').trim()}\nCare: ${fields.get('service')}\nPreferred date: ${fields.get('date')}\nPreferred time: ${fields.get('time')}\n\nPlease confirm availability. Thank you.`;
+  const preference=fields.get('comfort') ? `\nA note for the team: ${fields.get('comfort')}` : '';
+  const message=`Hello Skylight Dental Centre, I’d like to request an appointment.\n\nName: ${fields.get('name').trim()}\nCare: ${fields.get('service')}\nPreferred date: ${fields.get('date')}\nPreferred time: ${fields.get('time')}${preference}\n\nPlease confirm availability. Thank you.`;
   window.open('https://wa.me/917875954448?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');
   document.getElementById('booking-status').textContent='Continue in WhatsApp to send your request. Your visit is booked only after the clinic confirms.';
 });
@@ -72,6 +76,7 @@ document.querySelectorAll('.comparison').forEach(comparison=>{
 });
 const caseDialog=document.getElementById('case-dialog');
 document.querySelector('.expand-case').addEventListener('click',()=>{caseDialog.showModal();document.body.classList.add('modal-open');});
+document.querySelectorAll('[data-open-case]').forEach(button=>button.addEventListener('click',()=>{caseDialog.showModal();caseDialog.scrollTop=0;document.body.classList.add('modal-open');}));
 document.querySelector('.case-close').addEventListener('click',()=>caseDialog.close());
 caseDialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));
 const gallery=JSON.parse(document.getElementById('gallery-data').textContent);
@@ -91,6 +96,92 @@ document.querySelector('.photo-close').addEventListener('click',()=>photoDialog.
 photoDialog.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();showPhoto(photoIndex+1);}if(e.key==='ArrowLeft'){e.preventDefault();showPhoto(photoIndex-1);}});
 photoDialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));
 for(const modal of [photoDialog,caseDialog])modal.addEventListener('click',e=>{const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();});
+
+// Roving focus keeps both explorers operable with arrows, Home, End and Tab.
+function bindTabs(buttons, onSelect) {
+  const items=[...buttons];
+  items.forEach((button,index)=>{
+    button.addEventListener('click',()=>onSelect(index));
+    button.addEventListener('keydown',event=>{
+      let next=index;
+      if(['ArrowRight','ArrowDown'].includes(event.key)) next=(index+1)%items.length;
+      else if(['ArrowLeft','ArrowUp'].includes(event.key)) next=(index-1+items.length)%items.length;
+      else if(event.key==='Home') next=0;
+      else if(event.key==='End') next=items.length-1;
+      else return;
+      event.preventDefault();onSelect(next);items[next].focus();
+    });
+  });
+}
+const careTabs=[...document.querySelectorAll('[data-care-index]')];
+function selectCare(index) {
+  const care=careGuides[index];
+  careTabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});
+  document.getElementById('care-panel').setAttribute('aria-labelledby','care-tab-'+index);
+  for(const key of ['name','title','intro','fit','recovery','questions'])document.getElementById('care-'+key).textContent=care[key];
+  document.querySelector('#care-icon use').setAttribute('href','#'+care.icon);
+  document.getElementById('care-steps').replaceChildren(...care.steps.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));
+  const book=document.getElementById('care-book');book.dataset.care=care.name;book.textContent='Discuss '+care.name.toLowerCase();
+  const source=document.getElementById('care-source');source.hidden=!care.source;
+  if(care.source){source.href=care.source;source.textContent=care.sourceLabel;}
+}
+bindTabs(careTabs,selectCare);selectCare(0);
+let selectedConcern='nervous';
+document.querySelectorAll('[data-concern]').forEach(button=>button.addEventListener('click',()=>{
+  selectedConcern=button.dataset.concern;
+  document.querySelectorAll('[data-concern]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  const concern=concerns[selectedConcern];
+  document.getElementById('concern-title').textContent=concern.title;
+  document.getElementById('concern-copy').textContent=concern.copy;
+  document.getElementById('concern-explore').textContent=concern.action;
+}));
+document.getElementById('concern-explore').addEventListener('click',()=>{
+  const concern=concerns[selectedConcern];
+  if(concern.guide!==undefined)selectCare(concern.guide);
+  document.getElementById(concern.target||'treatments').scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'});
+});
+document.getElementById('concern-book').addEventListener('click',()=>{const concern=concerns[selectedConcern];openContact('book',concern.care,concern.comfort||'');});
+
+const tourTabs=[...document.querySelectorAll('[data-tour]')];
+const tourDescriptions={
+  0:'Steel blue, warm wood and a familiar space at the front desk. Explore the clinic’s real rooms at your own pace.',
+  5:'A look inside the consultation room, where patients can raise concerns and discuss their dental care.',
+  1:'See the bright treatment room and dental chair before you arrive. Ask the team about any detail you would like explained.',
+  2:'Blue seating, warm wood and daylight in the clinic’s waiting lounge.',
+  3:'Look for the Skylight Dental Centre sign above Prakash Stores at 90 Madhukunj, Aundh Road.'
+};
+function selectRoom(index) {
+  const selected=tourTabs[index],galleryIndex=Number(selected.dataset.tour),item=gallery[galleryIndex];
+  tourTabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});
+  document.getElementById('tour-panel').setAttribute('aria-labelledby',selected.id);
+  const image=document.getElementById('tour-image');image.src=item.src;image.alt=item.alt;
+  const button=document.getElementById('tour-image-button');button.dataset.gallery=String(galleryIndex);button.setAttribute('aria-label','Enlarge photograph: '+selected.querySelector('span').textContent);
+  document.getElementById('tour-title').textContent=item.title;
+  document.getElementById('tour-description').textContent=tourDescriptions[galleryIndex];
+  document.getElementById('tour-count').textContent=`${index+1} / ${tourTabs.length}`;
+}
+bindTabs(tourTabs,selectRoom);selectRoom(0);
+const explorerBreakpoint=matchMedia('(max-width:800px)');
+function setOrientations(){for(const list of document.querySelectorAll('.care-tabs,.tour-room-list'))list.setAttribute('aria-orientation',explorerBreakpoint.matches?'horizontal':'vertical');}
+explorerBreakpoint.addEventListener('change',setOrientations);setOrientations();
+
+// A voluntary pause gives the 3D centerpiece a useful, patient-centred interaction.
+const calmDialog=document.getElementById('calm-dialog');
+let breathTimer=0;
+function stopBreathing(){clearTimeout(breathTimer);calmDialog.classList.remove('is-breathing');document.getElementById('breath-instruction').textContent='Ready when you are.';document.getElementById('breath-start').textContent='Start a quiet moment';}
+document.querySelectorAll('[data-calm]').forEach(button=>button.addEventListener('click',()=>{
+  stopBreathing();calmDialog.showModal();document.body.classList.add('modal-open');window.dispatchEvent(new CustomEvent('skylight:calm',{detail:true}));
+}));
+document.querySelector('.calm-close').addEventListener('click',()=>calmDialog.close());
+calmDialog.addEventListener('close',()=>{stopBreathing();document.body.classList.remove('modal-open');window.dispatchEvent(new CustomEvent('skylight:calm',{detail:false}));});
+document.getElementById('breath-start').addEventListener('click',()=>{
+  stopBreathing();const circle=calmDialog.querySelector('.breath-circle');circle.style.animation='none';void circle.offsetHeight;circle.style.animation='';calmDialog.classList.add('is-breathing');
+  document.getElementById('breath-start').textContent='Start again';let cycle=0;
+  function inhale(){document.getElementById('breath-instruction').textContent='Breathe in, gently.';breathTimer=setTimeout(()=>{document.getElementById('breath-instruction').textContent='And breathe out, at your own pace.';breathTimer=setTimeout(()=>{cycle++;if(cycle<3)inhale();else{calmDialog.classList.remove('is-breathing');document.getElementById('breath-instruction').textContent='A little more space. Take all the time you need.';}},6000);},4000);}
+  inhale();
+});
+const dock=document.querySelector('.contact-dock');
+if('IntersectionObserver' in window){new IntersectionObserver(entries=>{const show=!entries[0].isIntersecting;dock.hidden=!show;document.body.classList.toggle('dock-visible',show);},{threshold:0}).observe(document.querySelector('.hero'));}
 
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
   document.documentElement.classList.add('js-motion');
@@ -177,17 +268,18 @@ try {
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.015}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.93;floor.receiveShadow=true;scene.add(floor);
   function resize(){const {width,height}=host.getBoundingClientRect();renderer.setSize(width,height);camera.aspect=width/height;camera.updateProjectionMatrix();renderer.render(scene,camera);}
   const ro=new ResizeObserver(resize);ro.observe(host);resize();stage.classList.add('loaded');
-  let manualPause=false,visible=true,last=0,rotation=-.5,px=0,py=0,tiltX=0,tiltY=0;
-  const setMotionUI=()=>{const paused=manualPause||reducedMotion.matches;motionButton.setAttribute('aria-label',paused?'Resume tooth rotation':'Pause tooth rotation');motionButton.setAttribute('aria-pressed',String(paused));motionButton.innerHTML=paused?'<svg viewBox="0 0 20 20"><path d="m7 5 8 5-8 5Z"/></svg>':'<svg viewBox="0 0 20 20"><path d="M7 5v10m6-10v10"/></svg>';motionButton.disabled=reducedMotion.matches;};
+  let manualPause=false,calmPause=false,visible=true,last=0,rotation=-.5,px=0,py=0,tiltX=0,tiltY=0;
+  const setMotionUI=()=>{const paused=manualPause||reducedMotion.matches||calmPause;motionButton.setAttribute('aria-label',paused?'Resume tooth rotation':'Pause tooth rotation');motionButton.setAttribute('aria-pressed',String(paused));motionButton.innerHTML=paused?'<svg viewBox="0 0 20 20"><path d="m7 5 8 5-8 5Z"/></svg>':'<svg viewBox="0 0 20 20"><path d="M7 5v10m6-10v10"/></svg>';motionButton.disabled=reducedMotion.matches||calmPause;};
   setMotionUI();motionButton.addEventListener('click',()=>{manualPause=!manualPause;setMotionUI();});
   reducedMotion.addEventListener('change',()=>{px=0;py=0;tiltX=0;tiltY=0;setMotionUI();});
+  window.addEventListener('skylight:calm',event=>{calmPause=Boolean(event.detail);setMotionUI();});
   window.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||reducedMotion.matches)return;px=(e.clientX/innerWidth-.5)*.12;py=(e.clientY/innerHeight-.5)*.07;},{passive:true});
   const visibilityObserver=new IntersectionObserver(es=>{visible=es[0].isIntersecting;},{threshold:0});visibilityObserver.observe(stage);
   document.addEventListener('visibilitychange',()=>{last=0;});
   function frame(now){requestAnimationFrame(frame);const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(!visible||document.hidden)return;
-    if(!manualPause&&!reducedMotion.matches)rotation+=dt*Math.PI*2/20;
+    if(!manualPause&&!reducedMotion.matches&&!calmPause)rotation+=dt*Math.PI*2/20;
     const ease=1-Math.exp(-dt*4);tiltX+=(py-tiltX)*ease;tiltY+=(px-tiltY)*ease;
-    model.rotation.set(.06+(reducedMotion.matches?0:tiltX),rotation+(reducedMotion.matches?0:tiltY),-.13);
+    model.rotation.set(.06+(reducedMotion.matches||calmPause?0:tiltX),rotation+(reducedMotion.matches||calmPause?0:tiltY),-.13);
     renderer.render(scene,camera);
   }requestAnimationFrame(frame);
   renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();stage.classList.remove('loaded');});

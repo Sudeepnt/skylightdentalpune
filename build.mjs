@@ -19,7 +19,7 @@ catch {
   await writeFile('fonts/embedded.css',fontCSS);
 }
 const js=await build({absWorkingDir:process.cwd(),entryPoints:['src/main.js'],bundle:true,minify:true,write:false,format:'iife',target:['es2020'],legalComments:'inline'});
-const css=await transform(await readFile('src/styles.css','utf8'),{loader:'css',minify:true});
+const css=await transform((await readFile('src/styles.css','utf8'))+'\n'+(await readFile('src/experience.css','utf8')),{loader:'css',minify:true});
 let html=await readFile('src/index.html','utf8');
 const embeddedAssets=new Map();
 for(const match of html.matchAll(/asset:([a-z-]+)/g)) {
