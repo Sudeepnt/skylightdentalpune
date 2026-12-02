@@ -30,6 +30,7 @@ const treatmentCopy = {
   'Restorative care': ['Preserve what makes your smile yours.', 'An examination can identify worn, damaged or decayed teeth. Discuss suitable repairs and a practical plan for protecting your oral health.']
 };
 function openContact(mode, treatment, comfort = '') {
+  syncAppointmentDate();
   const treatmentInfo = treatmentCopy[treatment];
   document.getElementById('dialog-eyebrow').textContent = treatmentInfo ? 'EXPLORE YOUR CARE' : mode === 'whatsapp' ? 'LET’S START A CONVERSATION' : 'YOUR FIRST STEP';
   const title = document.getElementById('dialog-title');
@@ -51,8 +52,14 @@ dialog.addEventListener('close', () => document.body.classList.remove('modal-ope
 dialog.addEventListener('click', e => { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close(); });
 
 const appointmentForm=document.getElementById('appointment-form');
-const localDate=new Date();
-appointmentForm.elements.date.min=`${localDate.getFullYear()}-${String(localDate.getMonth()+1).padStart(2,'0')}-${String(localDate.getDate()).padStart(2,'0')}`;
+function syncAppointmentDate(){
+  const today=new Date();
+  const value=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+  const input=appointmentForm.elements.date;
+  input.min=value;
+  if(!input.value||input.value<value)input.value=value;
+}
+syncAppointmentDate();
 appointmentForm.addEventListener('submit',e=>{
   e.preventDefault(); if(!appointmentForm.reportValidity()) return;
   const fields=new FormData(appointmentForm);
@@ -109,7 +116,7 @@ function bindTabs(buttons, onSelect) {
       else if(event.key==='Home') next=0;
       else if(event.key==='End') next=items.length-1;
       else return;
-      event.preventDefault();onSelect(next);items[next].focus();
+      event.preventDefault();onSelect(next);items[next].focus({preventScroll:Boolean(items[next].closest('.tour-room-list'))});
     });
   });
 }
@@ -150,7 +157,10 @@ const tourDescriptions={
   2:'Blue seating, warm wood and daylight in the clinic’s waiting lounge.',
   3:'Look for the Skylight Dental Centre sign above Prakash Stores at 90 Madhukunj, Aundh Road.'
 };
+let selectedRoom=-1;
 function selectRoom(index) {
+  if(index===selectedRoom)return;
+  selectedRoom=index;
   const selected=tourTabs[index],galleryIndex=Number(selected.dataset.tour),item=gallery[galleryIndex];
   tourTabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});
   document.getElementById('tour-panel').setAttribute('aria-labelledby',selected.id);
@@ -159,8 +169,50 @@ function selectRoom(index) {
   document.getElementById('tour-title').textContent=item.title;
   document.getElementById('tour-description').textContent=tourDescriptions[galleryIndex];
   document.getElementById('tour-count').textContent=`${index+1} / ${tourTabs.length}`;
+  const list=selected.parentElement;
+  if(list.getAttribute('aria-orientation')==='horizontal')list.scrollTo({left:selected.offsetLeft-list.offsetLeft-(list.clientWidth-selected.clientWidth)/2,behavior:'instant'});
+  if(tourTrack.classList.contains('scroll-ready'))fitTourPanel();
 }
-bindTabs(tourTabs,selectRoom);selectRoom(0);
+const tourTrack=document.querySelector('.tour-scroll-track');
+const tourPanel=tourTrack.querySelector('.guided-tour');
+let tourTop=0,tourTravel=0,tourScrollFrame=0;
+function fitTourPanel(){
+  const available=innerHeight-tourTop-(innerWidth<=800?106:90);
+  const overflow=tourPanel.getBoundingClientRect().height-available;
+  if(overflow>0){
+    const height=parseFloat(tourTrack.style.getPropertyValue('--tour-image-height'));
+    tourTrack.style.setProperty('--tour-image-height',Math.max(100,height-overflow)+'px');
+  }
+  tourTrack.style.setProperty('--tour-panel-height',tourPanel.getBoundingClientRect().height+'px');
+}
+function updateTourFromScroll(){
+  tourScrollFrame=0;
+  const progress=THREE.MathUtils.clamp((tourTop-tourTrack.getBoundingClientRect().top)/tourTravel,0,1);
+  selectRoom(Math.round(progress*(tourTabs.length-1)));
+}
+function configureTour(){
+  tourTop=document.querySelector('.header').getBoundingClientRect().height+16;
+  const mobile=innerWidth<=800;
+  const available=innerHeight-tourTop-(mobile?106:90);
+  const imageHeight=Math.max(150,available-(mobile?280:155));
+  tourTravel=Math.max(380,innerHeight*.65)*(tourTabs.length-1);
+  tourTrack.style.setProperty('--tour-top',tourTop+'px');
+  tourTrack.style.setProperty('--tour-image-height',imageHeight+'px');
+  tourTrack.style.setProperty('--tour-travel',tourTravel+'px');
+  tourTrack.classList.add('scroll-ready');
+  fitTourPanel();
+  updateTourFromScroll();
+}
+function chooseRoom(index){
+  selectRoom(index);
+  const start=scrollY+tourTrack.getBoundingClientRect().top-tourTop;
+  window.scrollTo({top:start+tourTravel*index/(tourTabs.length-1),behavior:reducedMotion.matches?'instant':'smooth'});
+}
+bindTabs(tourTabs,chooseRoom);selectRoom(0);
+window.addEventListener('scroll',()=>{if(!tourScrollFrame)tourScrollFrame=requestAnimationFrame(updateTourFromScroll);},{passive:true});
+window.addEventListener('resize',configureTour);
+configureTour();
+document.fonts.ready.then(configureTour);
 const explorerBreakpoint=matchMedia('(max-width:800px)');
 function setOrientations(){for(const list of document.querySelectorAll('.care-tabs,.tour-room-list'))list.setAttribute('aria-orientation',explorerBreakpoint.matches?'horizontal':'vertical');}
 explorerBreakpoint.addEventListener('change',setOrientations);setOrientations();
@@ -269,17 +321,31 @@ try {
   function resize(){const {width,height}=host.getBoundingClientRect();renderer.setSize(width,height);camera.aspect=width/height;camera.updateProjectionMatrix();renderer.render(scene,camera);}
   const ro=new ResizeObserver(resize);ro.observe(host);resize();stage.classList.add('loaded');
   let manualPause=false,calmPause=false,visible=true,last=0,rotation=-.5,px=0,py=0,tiltX=0,tiltY=0;
-  const setMotionUI=()=>{const paused=manualPause||reducedMotion.matches||calmPause;motionButton.setAttribute('aria-label',paused?'Resume tooth rotation':'Pause tooth rotation');motionButton.setAttribute('aria-pressed',String(paused));motionButton.innerHTML=paused?'<svg viewBox="0 0 20 20"><path d="m7 5 8 5-8 5Z"/></svg>':'<svg viewBox="0 0 20 20"><path d="M7 5v10m6-10v10"/></svg>';motionButton.disabled=reducedMotion.matches||calmPause;};
+  // Keep a keyboard-accessible motion control without a visible overlay icon.
+  const setMotionUI=()=>{const paused=manualPause||reducedMotion.matches||calmPause;motionButton.setAttribute('aria-label',paused?'Resume tooth motion':'Pause tooth motion');motionButton.setAttribute('aria-pressed',String(paused));motionButton.textContent=paused?'Resume motion':'Pause motion';motionButton.disabled=reducedMotion.matches||calmPause;};
   setMotionUI();motionButton.addEventListener('click',()=>{manualPause=!manualPause;setMotionUI();});
-  reducedMotion.addEventListener('change',()=>{px=0;py=0;tiltX=0;tiltY=0;setMotionUI();});
+  reducedMotion.addEventListener('change',()=>{px=0;py=0;tiltX=0;tiltY=0;model.position.set(0,.08,0);setMotionUI();});
   window.addEventListener('skylight:calm',event=>{calmPause=Boolean(event.detail);setMotionUI();});
-  window.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||reducedMotion.matches)return;px=(e.clientX/innerWidth-.5)*.12;py=(e.clientY/innerHeight-.5)*.07;},{passive:true});
+  const hero=document.querySelector('.hero');
+  const resetPointer=()=>{px=0;py=0;};
+  hero.addEventListener('pointermove',e=>{
+    if(e.pointerType==='touch'||reducedMotion.matches||manualPause||calmPause)return;
+    const rect=hero.getBoundingClientRect();
+    px=THREE.MathUtils.clamp((e.clientX-rect.left)/rect.width*2-1,-1,1);
+    py=THREE.MathUtils.clamp((e.clientY-rect.top)/rect.height*2-1,-1,1);
+  },{passive:true});
+  hero.addEventListener('pointerleave',resetPointer);
+  window.addEventListener('blur',resetPointer);
   const visibilityObserver=new IntersectionObserver(es=>{visible=es[0].isIntersecting;},{threshold:0});visibilityObserver.observe(stage);
   document.addEventListener('visibilitychange',()=>{last=0;});
   function frame(now){requestAnimationFrame(frame);const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(!visible||document.hidden)return;
-    if(!manualPause&&!reducedMotion.matches&&!calmPause)rotation+=dt*Math.PI*2/20;
-    const ease=1-Math.exp(-dt*4);tiltX+=(py-tiltX)*ease;tiltY+=(px-tiltY)*ease;
-    model.rotation.set(.06+(reducedMotion.matches||calmPause?0:tiltX),rotation+(reducedMotion.matches||calmPause?0:tiltY),-.13);
+    if(!manualPause&&!reducedMotion.matches&&!calmPause){
+      rotation+=dt*Math.PI*2/20;
+      const ease=1-Math.exp(-dt*6);
+      tiltX+=(py-tiltX)*ease;tiltY+=(px-tiltY)*ease;
+      model.rotation.set(.06+tiltX*.24,rotation+tiltY*.38,-.13-tiltY*.055);
+      model.position.set(tiltY*.22,.08-tiltX*.14,0);
+    }
     renderer.render(scene,camera);
   }requestAnimationFrame(frame);
   renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();stage.classList.remove('loaded');});

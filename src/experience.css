@@ -218,3 +218,32 @@ body.modal-open .contact-dock{visibility:hidden;pointer-events:none}
 .contact-dock>a,.contact-dock>button{font-size:.875rem}.form-grid label,.comfort-preference{font-size:.875rem}.form-grid input,.form-grid select,.comfort-preference select{font-size:1rem}
 @media(max-width:520px){.contact-dock>a,.contact-dock>button{font-size:.75rem}.contact-dock{grid-template-columns:1fr 1.2fr 1.2fr 1.45fr}.stat-strip{grid-template-columns:repeat(2,1fr);padding:0}.stat-strip>div{padding:17px 16px!important;border-right:0;border-bottom:1px solid #d4e0e7}.stat-strip>div:nth-child(odd){padding-left:0!important;border-right:1px solid #d4e0e7}.stat-strip>div:nth-child(n+3){border-bottom:0}.stat-strip strong{font-size:30px}.stat-strip strong span{font-size:16px}.stat-strip p{font-size:.75rem;min-height:0;max-width:none;line-height:1.75;margin-top:6px}}
 .doctor-scene>img{transform:scale(1.4);transform-origin:50% 85%}
+
+/* Hide the overlay control visually; reveal a text control for keyboard users. */
+#motion-toggle{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+#motion-toggle:focus-visible{position:relative;clip-path:none;width:auto;height:auto;overflow:visible;margin:0;padding:8px 12px;border:1px solid #91adbf;border-radius:3px;background:#f4f7f8;font:400 .75rem/1.5 var(--sans);outline:2px solid #2f6690;outline-offset:3px}
+
+/* The page scroll advances the five rooms; no wheel or touch interception. */
+.tour-scroll-track{position:relative}
+.tour-scroll-track.scroll-ready{height:calc(var(--tour-panel-height) + var(--tour-travel))}
+.scroll-ready .guided-tour{position:sticky;top:var(--tour-top);gap:30px}
+.scroll-ready .tour-room-list button{padding:15px 16px}
+.scroll-ready .tour-room-list button>span{font-size:24px}
+.scroll-ready .tour-room-list small{margin-top:6px}
+.scroll-ready .tour-room-list button[aria-selected=true]:after{top:27px}
+.scroll-ready .tour-main{height:var(--tour-image-height);aspect-ratio:auto}
+.scroll-ready .tour-description{padding-top:16px;min-height:150px}
+.scroll-ready .tour-description h3{font-size:29px;margin-bottom:10px}
+.scroll-ready .tour-description p:not(.eyebrow){font-size:.91rem;line-height:1.75}
+.scroll-ready .tour-description .eyebrow{margin-bottom:9px}
+@media(max-width:800px){
+  .scroll-ready .guided-tour{gap:14px}
+  .scroll-ready .tour-room-list{gap:7px;padding-bottom:7px;scroll-behavior:auto}
+  .scroll-ready .tour-room-list button{flex-basis:155px;padding:12px 13px}
+  .scroll-ready .tour-room-list button>span{font-size:20px}
+  .scroll-ready .tour-room-list small{font-size:.7rem;margin-top:5px}
+  .scroll-ready .tour-description{padding-top:14px;min-height:165px}
+  .scroll-ready .tour-description h3{font-size:27px}
+  .scroll-ready .tour-description p:not(.eyebrow){font-size:.9rem;line-height:1.7}
+  .scroll-ready .tour-description .eyebrow{font-size:.55rem!important}
+}

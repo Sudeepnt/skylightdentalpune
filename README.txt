@@ -47,8 +47,11 @@ Sunday opening is left for direct confirmation.
 ACCESSIBILITY AND MOTION
 Semantic landmarks, a skip link, keyboard focus styles, native FAQ disclosures,
 a focus-managed native dialog, and reduced-motion support are included.
-The tooth has an immediate fallback/resting frame, a pause control and a
-20-second rotation. Reduced-motion preference freezes rotation and tilt.
+The tooth has an immediate fallback/resting frame and a 20-second rotation.
+It smoothly follows pointer position with tilt and a small lateral movement,
+returning to centre when the pointer leaves the hero. The overlay icon has been
+removed; a text pause control is revealed on keyboard focus. Reduced-motion
+preference freezes rotation and pointer movement.
 
 THIRD-PARTY SOFTWARE
 Three.js: MIT license, included in THIRD-PARTY-LICENSES.txt.
@@ -73,3 +76,11 @@ Dr. Akash's professional portrait is sourced from his SmileBay Kids profile.
 His 2019 Advanced Implantology diploma at CIIOMFI, France is described in his
 professional biography at The White Arch. Source references are in
 assets/sources.json and research/reference-review.txt.
+
+SCROLL TOUR AND APPOINTMENT DEFAULTS
+The five clinic rooms advance with normal page scrolling while the photo panel
+stays in view. Scrolling back reverses the sequence; room tabs remain available
+for direct selection and keyboard navigation. No wheel/touch events are blocked.
+The tour is sized to leave room for the header and persistent contact dock.
+The appointment date defaults to the visitor's current local date and refreshes
+when reopened after a day change. A valid date already selected is preserved.
