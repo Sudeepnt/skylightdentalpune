@@ -2,6 +2,7 @@ import {build,transform} from 'esbuild';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import {pages,cover} from './src/interior-pages.js';
 process.chdir(path.dirname(fileURLToPath(import.meta.url)));
 await mkdir('dist',{recursive:true});
 await mkdir('fonts',{recursive:true});
@@ -21,6 +22,7 @@ catch {
 const js=await build({absWorkingDir:process.cwd(),entryPoints:['src/main.js'],bundle:true,minify:true,write:false,format:'iife',target:['es2020'],legalComments:'inline'});
 const css=await transform((await readFile('src/styles.css','utf8'))+'\n'+(await readFile('src/experience.css','utf8')),{loader:'css',minify:true});
 let html=await readFile('src/index.html','utf8');
+const rawHtml=html;
 const embeddedAssets=new Map();
 for(const match of html.matchAll(/asset:([a-z-]+)/g)) {
   if(!embeddedAssets.has(match[1])) embeddedAssets.set(match[1],'data:image/webp;base64,'+(await readFile('assets/'+match[1]+'.webp')).toString('base64'));
@@ -34,3 +36,24 @@ await writeFile('dist/index.html',html);
 await mkdir('public',{recursive:true});
 await writeFile('public/index.html',html);
 console.log(`Built single-file website: ${Math.round(Buffer.byteLength(html)/1024)} KiB. Fonts, Three.js, graphics and styles are embedded.`);
+
+// Dedicated pages keep the established visual language and factual content.
+const interiorBundle=await build({absWorkingDir:process.cwd(),entryPoints:['src/interior.js'],bundle:true,minify:true,write:false,format:'iife',target:['es2020'],legalComments:'inline'});
+const interiorScript=interiorBundle.outputFiles[0].text.replaceAll('</script','<\\/script');
+const prelude=rawHtml.slice(rawHtml.indexOf('<a class="skip"'),rawHtml.indexOf('<main id="main">'));
+const footer=rawHtml.match(/<footer>[\s\S]*?<\/footer>/)?.[0];
+const contact=rawHtml.match(/<dialog id="contact-dialog"[\s\S]*?<\/dialog>/)?.[0];
+const closing=rawHtml.match(/<section class="closing"[\s\S]*?<\/section>/)?.[0];
+function section(id){const found=rawHtml.match(new RegExp(`<section class="[^"]*" id="${id}"[\\s\\S]*?<\\/section>`));if(!found)throw new Error('Missing section '+id);return found[0];}
+for(const [slug,page] of Object.entries(pages)){
+  const title=`${page.label} — Skylight Dental Centre, Pune`;
+  let head=rawHtml.slice(0,rawHtml.indexOf('</head>')+7)
+    .replace(/<title>[\s\S]*?<\/title>/,`<title>${title}</title>`)
+    .replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${page.description}">`);
+  const main=`<main id="main" class="page-main">${cover(page.number,page.label,page.title,page.description)}${page.sections.map(section).join('')}${page.extra}${closing}</main>`;
+  let pageHtml=head+`<body data-page="${slug}">`+prelude+main+footer+contact+`<script>${interiorScript}</script></body></html>`;
+  pageHtml=pageHtml.replace(/asset:([a-z-]+)/g,(_,name)=>{const asset=embeddedAssets.get(name);if(!asset)throw new Error('Missing asset '+name);return asset;});
+  pageHtml=pageHtml.replace('/* INLINE_FONTS */',()=>fontCSS).replace('/* INLINE_STYLES */',()=>css.code);
+  for(const dir of ['dist','public']){await mkdir(`${dir}/${slug}`,{recursive:true});await writeFile(`${dir}/${slug}/index.html`,pageHtml);}
+}
+console.log(`Built ${Object.keys(pages).length+1} pages with shared branding and responsive layouts.`);

@@ -10,8 +10,22 @@ Reviewed 5 December 2026 against the official [Revised Dentists (Code of Ethics)
 - Replaced outcome-led copy with factual explanations of assessment, alternatives, cost, recovery and the care process.
 - Added the founders' vision, mission, guiding philosophy and four values. The vision remains clearly aspirational. Claims such as “world-class” and “absolutely comfortable” were edited to avoid unverifiable superiority or guarantees.
 - Interpreted the requested “patient stories” as illustrative visit pathways. They identify no patients, describe no results and say explicitly that they are examples.
-- Added educational journal cards that link to existing on-page information, rather than presenting invented blog posts as published clinical advice.
+- Added an educational blogs page with general patient guides and no invented bylines, dates or treatment outcomes.
 
 ## Clinic verification before public launch
 
 The clinic should verify doctors' qualifications, registration details, treatments actually offered, consultation fee, hours, address, phone number, and the publication rights for all clinic photographs. Dr. Deepa's professional biography remains pending; no qualifications were invented. Any future patient story, testimonial, procedure recording, or result image needs a fresh regulatory and consent review before publication.
+
+## Website page map
+
+1. `/` — value proposition and overview, with the vision and mission visible in the existing scrolling home experience.
+2. `/about/` — about, why choose Skylight, guiding philosophy and core values.
+3. `/doctors/` — the founders and confirmed professional information.
+4. `/services/` — prevent, restore, rehabilitate and enhance, with treatment information.
+5. `/infrastructure/` — real clinic photographs and questions about safety and quality.
+6. `/contact/` — first contact, consultation and booking enquiry.
+7. `/patient-stories/` — illustrative patient starting points, clearly marked as examples.
+8. `/contact-us/` — location, hours, phone, WhatsApp, map and FAQ.
+9. `/blogs/` — three general educational articles.
+
+The home page remains a detailed scrolling overview. Its navigation underline tracks the section in view; each dedicated page underlines its own navigation item.

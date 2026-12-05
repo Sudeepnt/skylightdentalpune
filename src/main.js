@@ -18,6 +18,22 @@ navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
   navLinks.classList.remove('open');
 }));
 document.getElementById('year').textContent = new Date().getFullYear();
+// The current chapter is underlined as visitors move down the homepage.
+const navTargets=[
+  ['about','about'],['doctors','doctors'],['first-visit','contact-us'],
+  ['treatments','services'],['clinic','infrastructure'],['stories','stories'],
+  ['safety','infrastructure'],['faq','contact-us'],['journal','blogs'],['visit','contact-us']
+].map(([id,nav])=>[document.getElementById(id),nav]).filter(([el])=>el);
+const navItems=[...document.querySelectorAll('.nav-links [data-nav]')];
+let navFrame=0;
+function updateActiveNav(){
+  navFrame=0;let current='';const line=document.querySelector('.header').getBoundingClientRect().bottom+110;
+  for(const [section,nav] of navTargets)if(section.getBoundingClientRect().top<=line)current=nav;
+  for(const link of navItems){if(link.dataset.nav===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');}
+}
+addEventListener('scroll',()=>{if(!navFrame)navFrame=requestAnimationFrame(updateActiveNav);},{passive:true});
+addEventListener('resize',updateActiveNav);updateActiveNav();
+
 
 // No personal data is collected and no booking is claimed without a real endpoint.
 const dialog = document.getElementById('contact-dialog');
