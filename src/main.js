@@ -69,23 +69,6 @@ appointmentForm.addEventListener('submit',e=>{
   document.getElementById('booking-status').textContent='Continue in WhatsApp to send your request. Your visit is booked only after the clinic confirms.';
 });
 
-// Native range inputs provide keyboard operation; pointer capture adds precise
-// mouse, pen and touch dragging over the whole before/after photograph.
-document.querySelectorAll('.comparison').forEach(comparison=>{
-  const range=comparison.querySelector('input');
-  const update=value=>{value=Math.max(0,Math.min(100,Number(value)));range.value=String(value);comparison.style.setProperty('--split',value+'%');range.setAttribute('aria-valuetext',`${Math.round(value)} percent before, ${100-Math.round(value)} percent after`);};
-  range.addEventListener('input',()=>update(range.value));
-  const move=e=>{const rect=comparison.getBoundingClientRect();update((e.clientX-rect.left)/rect.width*100);};
-  comparison.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();range.focus({preventScroll:true});comparison.setPointerCapture(e.pointerId);move(e);});
-  comparison.addEventListener('pointermove',e=>{if(comparison.hasPointerCapture(e.pointerId))move(e);});
-  comparison.addEventListener('pointerup',e=>{if(comparison.hasPointerCapture(e.pointerId))comparison.releasePointerCapture(e.pointerId);});
-  comparison.parentElement.querySelectorAll('[data-show]').forEach(button=>button.addEventListener('click',()=>update(button.dataset.show==='before'?100:0)));
-});
-const caseDialog=document.getElementById('case-dialog');
-document.querySelector('.expand-case').addEventListener('click',()=>{caseDialog.showModal();document.body.classList.add('modal-open');});
-document.querySelectorAll('[data-open-case]').forEach(button=>button.addEventListener('click',()=>{caseDialog.showModal();caseDialog.scrollTop=0;document.body.classList.add('modal-open');}));
-document.querySelector('.case-close').addEventListener('click',()=>caseDialog.close());
-caseDialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));
 const gallery=JSON.parse(document.getElementById('gallery-data').textContent);
 const photoDialog=document.getElementById('photo-dialog');
 let photoIndex=0;
@@ -102,7 +85,7 @@ document.getElementById('photo-next').addEventListener('click',()=>showPhoto(pho
 document.querySelector('.photo-close').addEventListener('click',()=>photoDialog.close());
 photoDialog.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();showPhoto(photoIndex+1);}if(e.key==='ArrowLeft'){e.preventDefault();showPhoto(photoIndex-1);}});
 photoDialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));
-for(const modal of [photoDialog,caseDialog])modal.addEventListener('click',e=>{const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();});
+for(const modal of [photoDialog])modal.addEventListener('click',e=>{const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();});
 
 // Roving focus keeps both explorers operable with arrows, Home, End and Tab.
 function bindTabs(buttons, onSelect) {
@@ -152,7 +135,6 @@ document.getElementById('concern-book').addEventListener('click',()=>{const conc
 const tourTabs=[...document.querySelectorAll('[data-tour]')];
 const tourDescriptions={
   0:'Steel blue, warm wood and a familiar space at the front desk. Explore the clinic’s real rooms at your own pace.',
-  5:'A look inside the consultation room, where patients can raise concerns and discuss their dental care.',
   1:'See the bright treatment room and dental chair before you arrive. Ask the team about any detail you would like explained.',
   2:'Blue seating, warm wood and daylight in the clinic’s waiting lounge.',
   3:'Look for the Skylight Dental Centre sign above Prakash Stores at 90 Madhukunj, Aundh Road.'

@@ -3,7 +3,7 @@
 export const careGuides = [
   {
     name: 'Dental implants', short: 'Missing teeth', icon: 'i-implant',
-    title: 'Bring everyday confidence back.',
+    title: 'Considering a replacement tooth.',
     intro: 'A missing tooth can change how you eat, speak and smile. An implant supports a replacement tooth from within the jaw. A consultation helps establish whether it is an option for you.',
     fit: 'For someone exploring replacement of one or more missing teeth. Oral health, bone support and general health all form part of the assessment.',
     steps: ['Understand your health, bite and available support.', 'Discuss the proposed implant and replacement tooth, alternatives and costs.', 'Plan placement, healing and the final restoration around your clinical needs.'],
@@ -13,7 +13,7 @@ export const careGuides = [
   },
   {
     name: 'Prosthodontics & dentures', short: 'Crowns & dentures', icon: 'i-tooth',
-    title: 'Restore the things you love doing.',
+    title: 'Crowns, bridges and dentures.',
     intro: 'Crowns, bridges and dentures serve different purposes: protecting damaged teeth, replacing gaps, or rebuilding a larger part of your smile. The right option starts with your bite and your everyday needs.',
     fit: 'For worn, damaged or missing teeth, or existing dentures that need a fresh assessment. Dr. Akash’s specialist training is in Maxillofacial Prosthodontics & Implantology.',
     steps: ['Assess the remaining teeth, gums and bite.', 'Compare suitable fixed and removable options.', 'Discuss fitting, adjustments, cleaning and future review.'],
@@ -23,7 +23,7 @@ export const careGuides = [
   },
   {
     name: 'Cosmetic dentistry', short: 'Smile refinements', icon: 'i-smile',
-    title: 'A smile that still feels like you.',
+    title: 'Discussing appearance and oral health.',
     intro: 'Perhaps a small chip catches your eye, or you would like to discuss the colour or shape of your teeth. Start with what matters to you, then explore suitable changes alongside the health of your smile.',
     fit: 'For a conversation about appearance, proportion and personal smile goals. A healthy starting point and realistic expectations matter.',
     steps: ['Explain the changes you have in mind.', 'Review oral health and suitable options with your dentist.', 'Discuss the proposed appearance, care requirements and costs before proceeding.'],
@@ -33,7 +33,7 @@ export const careGuides = [
   },
   {
     name: 'Orthodontics', short: 'Alignment & bite', icon: 'i-align',
-    title: 'Find a little more balance.',
+    title: 'Understanding alignment and bite.',
     intro: 'Alignment affects more than a photograph. An orthodontic assessment looks at tooth position and how your teeth meet, so you can understand the possibilities and the commitment involved.',
     fit: 'For crowded, spaced or unevenly positioned teeth, or questions about your bite. Available appliances and suitability are discussed after assessment.',
     steps: ['Assess tooth alignment, bite and oral health.', 'Discuss suitable treatment options and expected visits.', 'Plan ongoing checks and retention after active treatment.'],
@@ -53,7 +53,7 @@ export const careGuides = [
   },
   {
     name: 'Restorative care', short: 'Repair & protect', icon: 'i-shield',
-    title: 'Look after the smile you have.',
+    title: 'Caring for a damaged tooth.',
     intro: 'Chipped, worn or decayed teeth can need different kinds of repair. A consultation helps you understand the condition of the tooth and discuss a practical plan for preserving function and appearance.',
     fit: 'For a tooth that is damaged, worn, sensitive or needs examination. The appropriate repair depends on the findings.',
     steps: ['Examine the tooth and discuss your concerns.', 'Understand the proposed repair and any alternatives.', 'Plan treatment, home care and any review that may be needed.'],
