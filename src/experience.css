@@ -304,3 +304,16 @@ body.modal-open .contact-dock{visibility:hidden;pointer-events:none}
 @media(max-width:900px){.page-cover .container{grid-template-columns:1fr;gap:23px}.page-cover p:last-child{max-width:620px}.why-grid,.service-grid,.infrastructure-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.nav-links a::after{bottom:-3px}.page-cover{padding:68px 0 70px}.page-cover h1{font-size:clamp(49px,13vw,68px)}.page-cover::after{font-size:190px;opacity:.65}.page-cover .eyebrow{margin-bottom:7px}.why-grid,.service-grid,.infrastructure-grid,.infra-photo-grid{grid-template-columns:1fr}.why-grid article,.service-grid article,.infrastructure-grid article{min-height:0}.blog-article{grid-template-columns:1fr;gap:12px;padding:34px 0}}
 .blog-article a{color:#2f6690;text-decoration:underline;text-underline-offset:4px}.nav>.button[aria-current="page"]{box-shadow:0 0 0 3px #c9a25a inset}
+/* An early, photograph-led introduction to the real clinic */
+.clinic-preview{background:#eef3f5;padding-block:84px}
+.clinic-preview-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(42px,7vw,105px);align-items:center}
+.clinic-preview-photo{position:relative;min-height:480px;overflow:hidden;background:#d9e5eb;border-radius:4px;box-shadow:0 22px 55px #1a3d501c}
+.clinic-preview-photo img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.clinic-preview-photo figcaption{position:absolute;bottom:18px;left:18px;background:#fffffff0;padding:10px 14px;color:#295d7f;font:600 .65rem/1.4 var(--sans);letter-spacing:.14em}
+.clinic-preview-copy h2{font:400 clamp(43px,4.7vw,70px)/1.09 var(--serif);letter-spacing:-.035em;margin:23px 0;color:var(--ink)}
+.clinic-preview-copy h2 em{color:#2f6690}
+.clinic-preview-copy>p:not(.eyebrow){color:#536b78;font-size:1rem;line-height:1.8;max-width:440px}
+.clinic-preview-copy .button{margin-top:33px;display:inline-flex;align-items:center;gap:15px}
+.clinic-preview-copy .text-button{display:block;width:max-content;margin-top:22px}
+@media(max-width:800px){.clinic-preview-grid{grid-template-columns:1fr;gap:34px}.clinic-preview-photo{min-height:0;aspect-ratio:1.45}.clinic-preview-copy h2{max-width:620px}}
+@media(max-width:520px){.clinic-preview{padding-block:58px}.clinic-preview-photo{aspect-ratio:1.1}.clinic-preview-copy h2{font-size:clamp(39px,11vw,55px)}.clinic-preview-copy .button{width:100%;justify-content:center}}

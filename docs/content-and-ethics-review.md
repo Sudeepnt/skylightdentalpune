@@ -18,14 +18,14 @@ The clinic should verify doctors' qualifications, registration details, treatmen
 
 ## Website page map
 
-1. `/` — value proposition and overview, with the vision and mission visible in the existing scrolling home experience.
-2. `/about/` — about, why choose Skylight, guiding philosophy and core values.
+1. `/` — clinic-first overview: hero, real clinic preview, founders, then values and the remaining content.
+2. `/infrastructure/` — real clinic photographs and safety and quality information.
 3. `/doctors/` — the founders and confirmed professional information.
-4. `/services/` — prevent, restore, rehabilitate and enhance, with treatment information.
-5. `/infrastructure/` — real clinic photographs and questions about safety and quality.
+4. `/about/` — about, guiding philosophy, why choose Skylight and core values.
+5. `/services/` — prevent, restore, rehabilitate and enhance.
 6. `/contact/` — first contact, consultation and booking enquiry.
 7. `/patient-stories/` — illustrative patient starting points, clearly marked as examples.
 8. `/contact-us/` — location, hours, phone, WhatsApp, map and FAQ.
 9. `/blogs/` — three general educational articles.
 
-The home page remains a detailed scrolling overview. Its navigation underline tracks the section in view; each dedicated page underlines its own navigation item.
+The home page remains a scrolling overview. Its navigation underline tracks the section in view; each dedicated page underlines its own navigation item.

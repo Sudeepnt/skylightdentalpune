@@ -19,11 +19,13 @@ navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 }));
 document.getElementById('year').textContent = new Date().getFullYear();
 // The current chapter is underlined as visitors move down the homepage.
-const navTargets=[
-  ['about','about'],['doctors','doctors'],['first-visit','contact-us'],
-  ['treatments','services'],['clinic','infrastructure'],['stories','stories'],
-  ['safety','infrastructure'],['faq','contact-us'],['journal','blogs'],['visit','contact-us']
-].map(([id,nav])=>[document.getElementById(id),nav]).filter(([el])=>el);
+const sectionToNav={
+  'clinic-preview':'infrastructure',doctors:'doctors',about:'about',start:'about',
+  treatments:'services',clinic:'infrastructure',safety:'infrastructure',
+  'first-visit':'contact-us',stories:'stories',faq:'contact-us',journal:'blogs',visit:'contact-us'
+};
+const navTargets=[...document.querySelectorAll('main section[id]')]
+  .map(section=>[section,sectionToNav[section.id]]).filter(([,nav])=>nav);
 const navItems=[...document.querySelectorAll('.nav-links [data-nav]')];
 let navFrame=0;
 function updateActiveNav(){
