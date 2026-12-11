@@ -25,7 +25,10 @@ let html=await readFile('src/index.html','utf8');
 const rawHtml=html;
 const embeddedAssets=new Map();
 for(const match of html.matchAll(/asset:([a-z-]+)/g)) {
-  if(!embeddedAssets.has(match[1])) embeddedAssets.set(match[1],'data:image/webp;base64,'+(await readFile('assets/'+match[1]+'.webp')).toString('base64'));
+  if(!embeddedAssets.has(match[1])) {
+    const ext=['brand-mark','brand-wordmark','brand-tagline'].includes(match[1])?'png':'webp';
+    embeddedAssets.set(match[1],`data:image/${ext};base64,`+(await readFile(`assets/${match[1]}.${ext}`)).toString('base64'));
+  }
 }
 html=html.replace(/asset:([a-z-]+)/g,(_,name)=>embeddedAssets.get(name));
 html=html.replace('/* INLINE_FONTS */',()=>fontCSS).replace('/* INLINE_STYLES */',()=>css.code).replace('/* INLINE_SCRIPT */',()=>js.outputFiles[0].text.replaceAll('</script','<\\/script'));

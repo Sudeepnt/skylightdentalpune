@@ -157,6 +157,7 @@
 .footer-social>span{color:#697e8d;margin-right:auto}
 .footer-social>a:hover{text-decoration:underline;text-underline-offset:4px}
 .footer-bottom{font-size:.72rem;padding-bottom:90px}
+body[data-page] .footer-bottom{padding-bottom:20px}
 .comfort-preference{display:flex;flex-direction:column;gap:8px;font-size:.77rem;color:#334e62;margin-top:19px}
 .comfort-preference select{font:400 .83rem/1.5 var(--sans);min-height:45px;background:#fff;border:1px solid #bbccd8;border-radius:3px;padding:11px 30px 11px 11px;color:var(--ink);appearance:none;width:100%;min-width:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%232f6690'%3E%3Cpath d='m3 5 4 4 4-4'/%3E%3C/svg%3E");background-position:right 10px center;background-repeat:no-repeat}
 .comfort-preference select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
@@ -317,3 +318,18 @@ body.modal-open .contact-dock{visibility:hidden;pointer-events:none}
 .clinic-preview-copy .text-button{display:block;width:max-content;margin-top:22px}
 @media(max-width:800px){.clinic-preview-grid{grid-template-columns:1fr;gap:34px}.clinic-preview-photo{min-height:0;aspect-ratio:1.45}.clinic-preview-copy h2{max-width:620px}}
 @media(max-width:520px){.clinic-preview{padding-block:58px}.clinic-preview-photo{aspect-ratio:1.1}.clinic-preview-copy h2{font-size:clamp(39px,11vw,55px)}.clinic-preview-copy .button{width:100%;justify-content:center}}
+/* Use the clinic's supplied identity consistently across the intro and navigation. */
+.brand-intro{flex-direction:row}
+.brand-intro-composition{display:flex;flex-direction:column;align-items:center;gap:11px;transform:scale(.78)}
+.brand-intro .brand-intro-mark{display:block;width:74px;height:74px;object-fit:contain;opacity:0;transform:translateY(45px) scale(.72);animation:tooth-arrive 1.35s cubic-bezier(.16,1,.3,1) .35s forwards}
+.brand-intro .brand-intro-wordmark{display:block;width:min(296px,58vw);height:auto;opacity:0;transform:translateY(10px);animation:word-arrive .9s cubic-bezier(.2,.75,.25,1) 1.15s forwards}
+.brand-intro .brand-intro-tagline{display:block;width:min(250px,49vw);height:auto;opacity:0;transform:translateY(6px);animation:word-arrive .8s ease 1.5s forwards}
+.brand .brand-icon{display:block;width:38px;height:42px;object-fit:contain}
+.brand .brand-wordmark{display:block;width:124px;height:auto;object-fit:contain}
+.footer-top .brand .brand-icon{width:32px;height:36px}
+.footer-top .brand .brand-wordmark{width:125px}
+@media(max-width:520px){.brand .brand-icon{width:28px;height:31px}.brand .brand-wordmark{width:89px}.brand-intro .brand-intro-mark{width:76px;height:76px}}
+/* Sections added beyond the client's supplied outline, for review. */
+.added-section{position:relative;box-shadow:inset 0 0 0 4px #c62835!important}
+.added-section::before{content:attr(data-added-section);position:absolute;z-index:3;top:14px;right:max(18px,calc((100% - 1320px)/2));padding:5px 10px;background:#c62835;color:#fff;font:600 10px/1.2 var(--sans);letter-spacing:.09em;text-transform:uppercase;border-radius:2px}
+@media(max-width:600px){.added-section::before{top:10px;right:12px;font-size:8px;padding:4px 7px}}
