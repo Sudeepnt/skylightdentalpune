@@ -196,7 +196,7 @@ function setOrientations(){for(const list of document.querySelectorAll('.tour-ro
 explorerBreakpoint.addEventListener('change',setOrientations);setOrientations();
 
 const dock=document.querySelector('.contact-dock');
-if('IntersectionObserver' in window){new IntersectionObserver(entries=>{const show=!entries[0].isIntersecting;dock.hidden=!show;document.body.classList.toggle('dock-visible',show);},{threshold:0}).observe(document.querySelector('.hero'));}
+if('IntersectionObserver' in window){new IntersectionObserver(entries=>{const show=!entries[0].isIntersecting;dock.hidden=!show;document.body.classList.toggle('dock-visible',show);},{threshold:0}).observe(document.querySelector('.hero'));}else if(dock){dock.hidden=false;document.body.classList.add('dock-visible');}
 
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
   document.documentElement.classList.add('js-motion');

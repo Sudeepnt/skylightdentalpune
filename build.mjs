@@ -48,6 +48,7 @@ const interiorScript=interiorBundle.outputFiles[0].text.replaceAll('</script','<
 const prelude=rawHtml.slice(rawHtml.indexOf('<a class="skip"'),rawHtml.indexOf('<main id="main">'));
 const footer=rawHtml.match(/<footer>[\s\S]*?<\/footer>/)?.[0];
 const contact=rawHtml.match(/<dialog id="contact-dialog"[\s\S]*?<\/dialog>/)?.[0];
+const dock=rawHtml.match(/<nav class="contact-dock"[\s\S]*?<\/nav>/)?.[0] || '';
 const closing=pageSections.match(/<section class="closing[^"]*"[\s\S]*?<\/section>/)?.[0] || '';
 function section(id){const found=sectionSource.match(new RegExp(`<section class="[^"]*" id="${id}"[\\s\\S]*?<\\/section>`));if(!found)throw new Error('Missing section '+id);return found[0];}
 for(const [slug,page] of Object.entries(pages)){
@@ -56,7 +57,7 @@ for(const [slug,page] of Object.entries(pages)){
     .replace(/<title>[\s\S]*?<\/title>/,`<title>${title}</title>`)
     .replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${page.description}">`);
   const main=`<main id="main" class="page-main">${cover(page.number,page.label,page.title,page.description)}${page.sections.map(section).join('')}${page.extra}${closing}</main>`;
-  let pageHtml=head+`<body data-page="${slug}">`+prelude+main+footer+contact+`<script>${interiorScript}</script></body></html>`;
+  let pageHtml=head+`<body data-page="${slug}">`+prelude+main+footer+contact+dock+`<script>${interiorScript}</script></body></html>`;
   pageHtml=pageHtml.replace(/asset:([a-z-]+)/g,(_,name)=>{const asset=embeddedAssets.get(name);if(!asset)throw new Error('Missing asset '+name);return asset;});
   pageHtml=pageHtml.replace('/* INLINE_FONTS */',()=>fontCSS).replace('/* INLINE_STYLES */',()=>css.code);
   for(const dir of ['dist','public']){await mkdir(`${dir}/${slug}`,{recursive:true});await writeFile(`${dir}/${slug}/index.html`,pageHtml);}

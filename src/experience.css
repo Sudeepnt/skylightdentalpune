@@ -346,3 +346,7 @@ body.modal-open .contact-dock{visibility:hidden;pointer-events:none}
  #about .about-reasons{gap:14px;margin:32px 0}
 }
 @media(max-width:400px){#about .section-heading h2{font-size:32px}#about .ethos-statement p{font-size:26px}}
+
+/* Allow room for the appointment bar at the bottom of every page. */
+body[data-page].dock-visible .footer-bottom{padding-bottom:100px}
+@media(max-width:520px){.contact-dock .dock-book span{white-space:normal;line-height:1.25}body[data-page].dock-visible .footer-bottom{padding-bottom:115px}}

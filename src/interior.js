@@ -17,3 +17,10 @@ dialog.addEventListener('click',e=>{const r=dialog.getBoundingClientRect();if(e.
 syncDate();
 appointmentForm.addEventListener('submit',e=>{e.preventDefault();if(!appointmentForm.reportValidity())return;const f=new FormData(appointmentForm);const note=f.get('comfort')?`\nA note for the team: ${f.get('comfort')}`:'';const message=`Hello Skylight Dental Centre, I’d like to request an appointment.\n\nName: ${String(f.get('name')).trim()}\nCare: ${f.get('service')}\nPreferred date: ${f.get('date')}\nPreferred time: ${f.get('time')}${note}\n\nPlease confirm availability. Thank you.`;window.open('https://wa.me/917875954448?text='+encodeURIComponent(message),'_blank','noopener,noreferrer');document.getElementById('booking-status').textContent='Continue in WhatsApp to send your request. Your visit is booked only after the clinic confirms.';});
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.remove('waiting');entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.08});for(const element of document.querySelectorAll('.reveal')){element.classList.add('waiting');observer.observe(element);}}
+
+// Keep the appointment form within reach after the page introduction.
+const dock=document.querySelector('.contact-dock');
+const cover=document.querySelector('.page-cover');
+if(dock&&cover&&'IntersectionObserver' in window){
+ new IntersectionObserver(entries=>{const show=!entries[0].isIntersecting;dock.hidden=!show;document.body.classList.toggle('dock-visible',show);},{threshold:0}).observe(cover);
+}else if(dock){dock.hidden=false;document.body.classList.add('dock-visible');}
