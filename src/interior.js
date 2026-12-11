@@ -9,7 +9,7 @@ document.getElementById('year').textContent=new Date().getFullYear();
 const dialog=document.getElementById('contact-dialog');
 const appointmentForm=document.getElementById('appointment-form');
 function syncDate(){const now=new Date();const value=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;appointmentForm.elements.date.min=value;if(!appointmentForm.elements.date.value||appointmentForm.elements.date.value<value)appointmentForm.elements.date.value=value;}
-function openContact(button){syncDate();document.getElementById('dialog-description').textContent='Your ₹500 consultation is a chance to discuss your concerns and understand the next step.';document.querySelector('#appointment-form [name=service]').value=button.dataset.care||'General consultation';document.querySelector('#appointment-form [name=comfort]').value=button.dataset.comfort||'';dialog.showModal();document.body.classList.add('modal-open');}
+function openContact(button){syncDate();document.getElementById('dialog-description').textContent='Your ₹500 consultation is a chance to discuss your concerns and understand the next step.';document.querySelector('#appointment-form [name=service]').value=button.dataset.care||'General consultation';document.querySelector('#appointment-form [name=comfort]').value=button.dataset.comfort||'';dialog.showModal();dialog.querySelector('.booking-body').scrollTop=0;document.body.classList.add('modal-open');}
 for(const button of document.querySelectorAll('[data-book]'))button.addEventListener('click',()=>openContact(button));
 dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));

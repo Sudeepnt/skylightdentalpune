@@ -243,7 +243,6 @@ body.modal-open .contact-dock{visibility:hidden;pointer-events:none}
 @media(pointer:coarse){.tooth-stage{touch-action:pan-y}.tooth-stage #tooth-canvas{touch-action:pan-y;cursor:grab}.tooth-stage #tooth-canvas:active{cursor:grabbing}}
 @media(max-width:520px){.hero-grid{padding-bottom:18px}.hero-copy{padding-top:34px}.hero h1{font-size:clamp(42px,12vw,54px)}.hero-description{margin-top:17px;line-height:1.7}.hero-detail{line-height:1.7}.tooth-stage{height:clamp(310px,92vw,390px);margin-inline:-8px}.tooth-stage #tooth-canvas{inset:0}.stage-controls{bottom:14px;left:12%;right:4%}.hero-rating{min-height:34px}.hero-actions .button{min-height:50px}}
 @media(max-width:360px){.hero-copy{padding-top:27px}.tooth-stage{height:300px}.hero h1{font-size:40px}}
-@media(max-width:520px){#contact-dialog{overflow-y:auto;overscroll-behavior:contain;padding-top:75px;scroll-padding-top:74px}#contact-dialog .dialog-close{position:sticky;top:12px;float:right;margin-top:-61px;margin-right:-12px;z-index:5;background:#fff;box-shadow:0 0 0 6px #fff}#contact-dialog>#dialog-eyebrow{position:sticky;top:14px;z-index:4;width:max-content;margin:0 48px 15px 0;padding:4px 0;background:#fff}#contact-dialog>#dialog-title{scroll-margin-top:72px}}
 .topline>.container{min-height:23px}
 @media(max-width:800px){.topline>.container{min-height:20px}}
 /* Compact the main white navigation bar, while keeping the logo and controls clear. */
@@ -373,3 +372,25 @@ body[data-page].dock-visible .footer-bottom{padding-bottom:100px}
  .contact-dock .dock-book span{white-space:nowrap}
 }
 @media(max-width:360px){.footer-top{grid-template-columns:minmax(0,1fr) 100px;gap:14px}.footer-top .brand .brand-wordmark{width:104px}.footer-top>p{font-size:9.5px}.contact-dock>a,.contact-dock>button{font-size:11px}}
+
+/* A fixed dialog header with an independently scrolling form. */
+#contact-dialog{padding:0;overflow:hidden;max-height:calc(100dvh - 32px);scroll-padding:0}
+#contact-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+#contact-dialog .booking-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 26px;border-bottom:1px solid var(--line);background:#fff}
+#contact-dialog .booking-header .eyebrow{margin:0;font-size:11px;line-height:1.4;letter-spacing:.14em}
+#contact-dialog .dialog-close{position:static;float:none;margin:0;flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;padding:0;z-index:auto;background:#f4f7f8;box-shadow:none;border-radius:50%;line-height:1}
+#contact-dialog .booking-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:24px 32px 28px}
+#contact-dialog #dialog-title{margin:0 0 16px;font-size:36px;line-height:1.12;scroll-margin:0}
+#contact-dialog #dialog-description{margin:0;font-size:15px;line-height:1.7}
+#contact-dialog .form-grid{margin-top:20px}
+@media(max-width:600px){
+ .nav>.button{display:none}
+ .nav .menu-button{margin-left:auto}
+ #contact-dialog{width:calc(100% - 24px);max-height:calc(100dvh - 24px);border-radius:12px}
+ #contact-dialog .booking-header{padding:8px 18px}
+ #contact-dialog .booking-body{padding:18px 20px 24px}
+ #contact-dialog #dialog-title{font-size:clamp(28px,7.5vw,34px);margin-bottom:14px}
+ #contact-dialog #dialog-description{font-size:14px;line-height:1.65}
+ #contact-dialog .dialog-contact{padding:12px 14px;margin-top:16px}
+ #contact-dialog .dialog-contact p{font-size:12px;line-height:1.65}
+}

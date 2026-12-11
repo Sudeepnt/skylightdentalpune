@@ -58,7 +58,7 @@ function openContact(mode, treatment, comfort = '') {
   document.querySelector('#appointment-form [name="service"]').value = treatment || 'General consultation';
   document.querySelector('#appointment-form [name="comfort"]').value = comfort;
   document.getElementById('booking-status').textContent = 'Your request opens in WhatsApp for you to send. The clinic will confirm your appointment.';
-  dialog.showModal(); document.body.classList.add('modal-open');
+  dialog.showModal();dialog.querySelector('.booking-body').scrollTop=0; document.body.classList.add('modal-open');
 }
 document.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => openContact('book', b.dataset.care, b.dataset.comfort || '')));
 document.querySelectorAll('[data-whatsapp]').forEach(b => b.addEventListener('click', () => openContact('whatsapp')));
