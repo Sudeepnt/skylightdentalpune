@@ -226,21 +226,6 @@ const explorerBreakpoint=matchMedia('(max-width:800px)');
 function setOrientations(){for(const list of document.querySelectorAll('.care-tabs,.tour-room-list'))list.setAttribute('aria-orientation',explorerBreakpoint.matches?'horizontal':'vertical');}
 explorerBreakpoint.addEventListener('change',setOrientations);setOrientations();
 
-// A voluntary pause gives the 3D centerpiece a useful, patient-centred interaction.
-const calmDialog=document.getElementById('calm-dialog');
-let breathTimer=0;
-function stopBreathing(){clearTimeout(breathTimer);calmDialog.classList.remove('is-breathing');document.getElementById('breath-instruction').textContent='Ready when you are.';document.getElementById('breath-start').textContent='Start a quiet moment';}
-document.querySelectorAll('[data-calm]').forEach(button=>button.addEventListener('click',()=>{
-  stopBreathing();calmDialog.showModal();document.body.classList.add('modal-open');window.dispatchEvent(new CustomEvent('skylight:calm',{detail:true}));
-}));
-document.querySelector('.calm-close').addEventListener('click',()=>calmDialog.close());
-calmDialog.addEventListener('close',()=>{stopBreathing();document.body.classList.remove('modal-open');window.dispatchEvent(new CustomEvent('skylight:calm',{detail:false}));});
-document.getElementById('breath-start').addEventListener('click',()=>{
-  stopBreathing();const circle=calmDialog.querySelector('.breath-circle');circle.style.animation='none';void circle.offsetHeight;circle.style.animation='';calmDialog.classList.add('is-breathing');
-  document.getElementById('breath-start').textContent='Start again';let cycle=0;
-  function inhale(){document.getElementById('breath-instruction').textContent='Breathe in, gently.';breathTimer=setTimeout(()=>{document.getElementById('breath-instruction').textContent='And breathe out, at your own pace.';breathTimer=setTimeout(()=>{cycle++;if(cycle<3)inhale();else{calmDialog.classList.remove('is-breathing');document.getElementById('breath-instruction').textContent='A little more space. Take all the time you need.';}},6000);},4000);}
-  inhale();
-});
 const dock=document.querySelector('.contact-dock');
 if('IntersectionObserver' in window){new IntersectionObserver(entries=>{const show=!entries[0].isIntersecting;dock.hidden=!show;document.body.classList.toggle('dock-visible',show);},{threshold:0}).observe(document.querySelector('.hero'));}
 
@@ -329,16 +314,15 @@ try {
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMaterial({opacity:.015}));floor.rotation.x=-Math.PI/2;floor.position.y=-1.93;floor.receiveShadow=true;scene.add(floor);
   function resize(){const {width,height}=host.getBoundingClientRect();renderer.setSize(width,height);camera.aspect=width/height;camera.updateProjectionMatrix();renderer.render(scene,camera);}
   const ro=new ResizeObserver(resize);ro.observe(host);resize();stage.classList.add('loaded');
-  let manualPause=false,calmPause=false,visible=true,last=0,rotation=-.5,px=0,py=0,tiltX=0,tiltY=0;
+  let manualPause=false,visible=true,last=0,rotation=-.5,px=0,py=0,tiltX=0,tiltY=0;
   // Keep a keyboard-accessible motion control without a visible overlay icon.
-  const setMotionUI=()=>{const paused=manualPause||reducedMotion.matches||calmPause;motionButton.setAttribute('aria-label',paused?'Resume tooth motion':'Pause tooth motion');motionButton.setAttribute('aria-pressed',String(paused));motionButton.textContent=paused?'Resume motion':'Pause motion';motionButton.disabled=reducedMotion.matches||calmPause;};
+  const setMotionUI=()=>{const paused=manualPause||reducedMotion.matches;motionButton.setAttribute('aria-label',paused?'Resume tooth motion':'Pause tooth motion');motionButton.setAttribute('aria-pressed',String(paused));motionButton.textContent=paused?'Resume motion':'Pause motion';motionButton.disabled=reducedMotion.matches;};
   setMotionUI();motionButton.addEventListener('click',()=>{manualPause=!manualPause;setMotionUI();});
   reducedMotion.addEventListener('change',()=>{px=0;py=0;tiltX=0;tiltY=0;model.position.set(0,.08,0);setMotionUI();});
-  window.addEventListener('skylight:calm',event=>{calmPause=Boolean(event.detail);setMotionUI();});
   const hero=document.querySelector('.hero');
   const resetPointer=()=>{px=0;py=0;};
   hero.addEventListener('pointermove',e=>{
-    if(reducedMotion.matches||manualPause||calmPause)return;
+    if(reducedMotion.matches||manualPause)return;
     const rect=e.pointerType==='touch'?stage.getBoundingClientRect():hero.getBoundingClientRect();
     const width=e.pointerType==='touch'?rect.width:rect.width;
     const height=e.pointerType==='touch'?rect.height:rect.height;
@@ -351,7 +335,7 @@ try {
   const visibilityObserver=new IntersectionObserver(es=>{visible=es[0].isIntersecting;},{threshold:0});visibilityObserver.observe(stage);
   document.addEventListener('visibilitychange',()=>{last=0;});
   function frame(now){requestAnimationFrame(frame);const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(!visible||document.hidden)return;
-    if(!manualPause&&!reducedMotion.matches&&!calmPause){
+    if(!manualPause&&!reducedMotion.matches){
       rotation+=dt*Math.PI*2/20;
       const ease=1-Math.exp(-dt*6);
       tiltX+=(py-tiltX)*ease;tiltY+=(px-tiltY)*ease;
