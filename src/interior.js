@@ -1,3 +1,4 @@
+import {placeContactDock} from './dock-placement.js';
 const navToggle=document.querySelector('.menu-button');
 const navLinks=document.querySelector('.nav-links');
 navToggle?.addEventListener('click',()=>{const open=navToggle.getAttribute('aria-expanded')!=='true';navToggle.setAttribute('aria-expanded',String(open));navToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');navLinks.classList.toggle('open',open);});
@@ -20,6 +21,7 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObser
 
 // Keep the appointment form within reach after the page introduction.
 const dock=document.querySelector('.contact-dock');
+placeContactDock(dock);
 const cover=document.querySelector('.page-cover');
 if(dock&&cover&&'IntersectionObserver' in window){
  new IntersectionObserver(entries=>{const show=!entries[0].isIntersecting;dock.hidden=!show;document.body.classList.toggle('dock-visible',show);},{threshold:0}).observe(cover);

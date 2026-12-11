@@ -394,3 +394,9 @@ body[data-page].dock-visible .footer-bottom{padding-bottom:100px}
  #contact-dialog .dialog-contact{padding:12px 14px;margin-top:16px}
  #contact-dialog .dialog-contact p{font-size:12px;line-height:1.65}
 }
+
+/* Finish the footer at its text; the bar occupies its own compact space. */
+body .footer-bottom,body[data-page] .footer-bottom,body[data-page].dock-visible .footer-bottom{padding-bottom:8px}
+.contact-dock-slot{position:relative;height:0}
+.dock-visible .contact-dock-slot{height:calc(var(--contact-bar-height,75px) + 10px + env(safe-area-inset-bottom,0px))}
+.contact-dock.at-page-end{position:absolute;bottom:calc(10px + env(safe-area-inset-bottom,0px))}

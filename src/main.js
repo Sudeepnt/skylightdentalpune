@@ -1,3 +1,4 @@
+import {placeContactDock} from './dock-placement.js';
 import * as THREE from 'three';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -196,6 +197,7 @@ function setOrientations(){for(const list of document.querySelectorAll('.tour-ro
 explorerBreakpoint.addEventListener('change',setOrientations);setOrientations();
 
 const dock=document.querySelector('.contact-dock');
+placeContactDock(dock);
 if('IntersectionObserver' in window){new IntersectionObserver(entries=>{const show=!entries[0].isIntersecting;dock.hidden=!show;document.body.classList.toggle('dock-visible',show);},{threshold:0}).observe(document.querySelector('.hero'));}else if(dock){dock.hidden=false;document.body.classList.add('dock-visible');}
 
 if (!reducedMotion.matches && 'IntersectionObserver' in window) {
