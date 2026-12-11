@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { careGuides, concerns } from './care.js';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const navToggle = document.querySelector('.menu-button');
@@ -20,8 +19,8 @@ navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
 document.getElementById('year').textContent = new Date().getFullYear();
 // The current chapter is underlined as visitors move down the homepage.
 const sectionToNav={
-  'clinic-preview':'infrastructure',doctors:'doctors',about:'about',start:'about',
-  treatments:'services',clinic:'infrastructure',safety:'infrastructure',
+  'clinic-preview':'infrastructure',doctors:'doctors',about:'about',
+  clinic:'infrastructure',safety:'infrastructure',
   'first-visit':'contact-us',stories:'stories',faq:'contact-us',journal:'blogs',visit:'contact-us'
 };
 const navTargets=[...document.querySelectorAll('main section[id]')]
@@ -121,35 +120,6 @@ function bindTabs(buttons, onSelect) {
     });
   });
 }
-const careTabs=[...document.querySelectorAll('[data-care-index]')];
-function selectCare(index) {
-  const care=careGuides[index];
-  careTabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});
-  document.getElementById('care-panel').setAttribute('aria-labelledby','care-tab-'+index);
-  for(const key of ['name','title','intro','fit','recovery','questions'])document.getElementById('care-'+key).textContent=care[key];
-  document.querySelector('#care-icon use').setAttribute('href','#'+care.icon);
-  document.getElementById('care-steps').replaceChildren(...care.steps.map(text=>{const li=document.createElement('li');li.textContent=text;return li;}));
-  const book=document.getElementById('care-book');book.dataset.care=care.name;book.textContent='Discuss '+care.name.toLowerCase();
-  const source=document.getElementById('care-source');source.hidden=!care.source;
-  if(care.source){source.href=care.source;source.textContent=care.sourceLabel;}
-}
-bindTabs(careTabs,selectCare);selectCare(0);
-let selectedConcern='nervous';
-document.querySelectorAll('[data-concern]').forEach(button=>button.addEventListener('click',()=>{
-  selectedConcern=button.dataset.concern;
-  document.querySelectorAll('[data-concern]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-  const concern=concerns[selectedConcern];
-  document.getElementById('concern-title').textContent=concern.title;
-  document.getElementById('concern-copy').textContent=concern.copy;
-  document.getElementById('concern-explore').textContent=concern.action;
-}));
-document.getElementById('concern-explore').addEventListener('click',()=>{
-  const concern=concerns[selectedConcern];
-  if(concern.guide!==undefined)selectCare(concern.guide);
-  document.getElementById(concern.target||'treatments').scrollIntoView({behavior:reducedMotion.matches?'auto':'smooth',block:'start'});
-});
-document.getElementById('concern-book').addEventListener('click',()=>{const concern=concerns[selectedConcern];openContact('book',concern.care,concern.comfort||'');});
-
 const tourTabs=[...document.querySelectorAll('[data-tour]')];
 const tourDescriptions={
   0:'Steel blue, warm wood and a familiar space at the front desk. Explore the clinic’s real rooms at your own pace.',
@@ -223,7 +193,7 @@ window.addEventListener('resize',configureTour);
 configureTour();
 document.fonts.ready.then(configureTour);
 const explorerBreakpoint=matchMedia('(max-width:800px)');
-function setOrientations(){for(const list of document.querySelectorAll('.care-tabs,.tour-room-list'))list.setAttribute('aria-orientation',explorerBreakpoint.matches?'horizontal':'vertical');}
+function setOrientations(){for(const list of document.querySelectorAll('.tour-room-list'))list.setAttribute('aria-orientation',explorerBreakpoint.matches?'horizontal':'vertical');}
 explorerBreakpoint.addEventListener('change',setOrientations);setOrientations();
 
 const dock=document.querySelector('.contact-dock');
