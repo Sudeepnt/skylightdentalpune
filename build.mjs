@@ -23,6 +23,8 @@ const js=await build({absWorkingDir:process.cwd(),entryPoints:['src/main.js'],bu
 const css=await transform((await readFile('src/styles.css','utf8'))+'\n'+(await readFile('src/experience.css','utf8')),{loader:'css',minify:true});
 let html=await readFile('src/index.html','utf8');
 const rawHtml=html;
+const pageSections=await readFile('src/page-sections.html','utf8');
+const sectionSource=rawHtml+'\n'+pageSections;
 const embeddedAssets=new Map();
 for(const match of html.matchAll(/asset:([a-z-]+)/g)) {
   if(!embeddedAssets.has(match[1])) {
@@ -46,8 +48,8 @@ const interiorScript=interiorBundle.outputFiles[0].text.replaceAll('</script','<
 const prelude=rawHtml.slice(rawHtml.indexOf('<a class="skip"'),rawHtml.indexOf('<main id="main">'));
 const footer=rawHtml.match(/<footer>[\s\S]*?<\/footer>/)?.[0];
 const contact=rawHtml.match(/<dialog id="contact-dialog"[\s\S]*?<\/dialog>/)?.[0];
-const closing=rawHtml.match(/<section class="closing"[\s\S]*?<\/section>/)?.[0];
-function section(id){const found=rawHtml.match(new RegExp(`<section class="[^"]*" id="${id}"[\\s\\S]*?<\\/section>`));if(!found)throw new Error('Missing section '+id);return found[0];}
+const closing=pageSections.match(/<section class="closing[^"]*"[\s\S]*?<\/section>/)?.[0] || '';
+function section(id){const found=sectionSource.match(new RegExp(`<section class="[^"]*" id="${id}"[\\s\\S]*?<\\/section>`));if(!found)throw new Error('Missing section '+id);return found[0];}
 for(const [slug,page] of Object.entries(pages)){
   const title=`${page.label} — Skylight Dental Centre, Pune`;
   let head=rawHtml.slice(0,rawHtml.indexOf('</head>')+7)
