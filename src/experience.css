@@ -343,3 +343,17 @@ body.modal-open .contact-dock{visibility:hidden;pointer-events:none}
 /* Allow room for the appointment bar at the bottom of every page. */
 body[data-page].dock-visible .footer-bottom{padding-bottom:100px}
 @media(max-width:520px){.contact-dock .dock-book span{white-space:normal;line-height:1.25}body[data-page].dock-visible .footer-bottom{padding-bottom:115px}}
+
+/* Phone hero: a smaller tooth introduces the headline. */
+@media(max-width:600px){
+ .hero-grid{row-gap:0}
+ .hero .tooth-stage{order:-1;width:80%;height:372px;justify-self:center;margin:16px 0 8px}
+ .hero .hero-copy{padding-top:0;padding-bottom:30px}
+ .hero .hero-copy>.eyebrow{display:none}
+}
+@media(max-width:520px){.hero .tooth-stage{height:clamp(248px,73.6vw,312px)}}
+@media(max-width:360px){.hero .tooth-stage{height:240px}}
+
+/* Reduce only the phone navigation height by fifteen percent. */
+@media(max-width:600px){.nav{height:47.6px}.nav-links{top:100%}.nav>.button{padding-block:6px;min-height:37px}}
+@media(max-width:520px){.nav{height:43.35px}}
