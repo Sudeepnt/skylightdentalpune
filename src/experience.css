@@ -354,6 +354,22 @@ body[data-page].dock-visible .footer-bottom{padding-bottom:100px}
 @media(max-width:520px){.hero .tooth-stage{height:clamp(248px,73.6vw,312px)}}
 @media(max-width:360px){.hero .tooth-stage{height:240px}}
 
-/* Reduce only the phone navigation height by fifteen percent. */
-@media(max-width:600px){.nav{height:47.6px}.nav-links{top:100%}.nav>.button{padding-block:6px;min-height:37px}}
-@media(max-width:520px){.nav{height:43.35px}}
+
+/* Compact phone footer and contact dock. */
+@media(max-width:600px){
+ .nav-links{top:100%}
+ #visit{padding-bottom:0}
+ .footer-top{display:grid;grid-template-columns:minmax(0,1fr) 125px;align-items:center;gap:16px;padding:20px 0 16px}
+ .footer-top>.brand{min-width:0;justify-self:start}
+ .footer-top>p{margin:0;font-size:11px;line-height:1.6;white-space:nowrap}
+ .footer-top>div{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 12px;width:100%;margin:0;font-size:12px;justify-content:start}
+ .footer-top>div>a{display:flex;align-items:center;min-height:40px}
+ .footer-bottom{display:block;font-size:10px;line-height:1.7;padding-top:14px;padding-bottom:100px}
+ .footer-bottom>span{display:block}
+ .footer-bottom>span:last-child{margin-top:5px}
+ .contact-dock{height:74.8px;padding:5px;align-items:stretch}
+ .contact-dock>a,.contact-dock>button{padding:6px 4px;gap:5px;font-size:12px;line-height:1.25}
+ .contact-dock .dock-book{padding-inline:4px}
+ .contact-dock .dock-book span{white-space:nowrap}
+}
+@media(max-width:360px){.footer-top{grid-template-columns:minmax(0,1fr) 100px;gap:14px}.footer-top .brand .brand-wordmark{width:104px}.footer-top>p{font-size:9.5px}.contact-dock>a,.contact-dock>button{font-size:11px}}
