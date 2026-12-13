@@ -1,26 +1,16 @@
+import {setupGallery} from './gallery.js';
+import {setupNavigation} from './navigation.js';
 import {placeContactDock} from './dock-placement.js';
 import * as THREE from 'three';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const navToggle = document.querySelector('.menu-button');
-const navLinks = document.querySelector('.nav-links');
-navToggle.addEventListener('click', () => {
-  const open = navToggle.getAttribute('aria-expanded') !== 'true';
-  navToggle.setAttribute('aria-expanded', String(open));
-  navToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-  navLinks.classList.toggle('open', open);
-});
-navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-  navToggle.setAttribute('aria-expanded', 'false');
-  navToggle.setAttribute('aria-label', 'Open navigation');
-  navLinks.classList.remove('open');
-}));
+const {navLinks}=setupNavigation();
 document.getElementById('year').textContent = new Date().getFullYear();
 // The current chapter is underlined as visitors move down the homepage.
 const sectionToNav={
-  home:'home','vision-mission':'home',about:'about',doctors:'doctors',services:'services',
+  home:'home','vision-mission':'direction',about:'about',doctors:'doctors','meet-akash':'doctors','meet-deepa':'doctors','care-philosophy':'about',services:'services',
   clinic:'infrastructure','first-visit':'contact',visit:'contact-us'
 };
 const navTargets=[...document.querySelectorAll('main section[id]')]
@@ -28,7 +18,7 @@ const navTargets=[...document.querySelectorAll('main section[id]')]
 const navItems=[...document.querySelectorAll('.nav-links [data-nav]')];
 let navFrame=0;
 function updateActiveNav(){
-  navFrame=0;let current='';const line=document.querySelector('.header').getBoundingClientRect().bottom+110;
+  navFrame=0;let current='';const line=(document.querySelector('.header').getBoundingClientRect().bottom+36);
   for(const [section,nav] of navTargets)if(section.getBoundingClientRect().top<=line)current=nav;
   for(const link of navItems){if(link.dataset.nav===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');}
 }
@@ -86,115 +76,7 @@ appointmentForm.addEventListener('submit',e=>{
   document.getElementById('booking-status').textContent='Continue in WhatsApp to send your request. Your visit is booked only after the clinic confirms.';
 });
 
-const gallery=JSON.parse(document.getElementById('gallery-data').textContent);
-const photoDialog=document.getElementById('photo-dialog');
-let photoIndex=0;
-function showPhoto(index){
-  photoIndex=(index+gallery.length)%gallery.length;
-  const item=gallery[photoIndex];
-  const image=document.getElementById('lightbox-image');image.src=item.src;image.alt=item.alt;
-  document.getElementById('photo-title').textContent=item.title;
-  document.getElementById('photo-count').textContent=`${photoIndex+1} / ${gallery.length}`;
-}
-document.querySelectorAll('.gallery-open').forEach(button=>button.addEventListener('click',()=>{showPhoto(Number(button.dataset.gallery));photoDialog.showModal();document.body.classList.add('modal-open');}));
-document.getElementById('photo-previous').addEventListener('click',()=>showPhoto(photoIndex-1));
-document.getElementById('photo-next').addEventListener('click',()=>showPhoto(photoIndex+1));
-document.querySelector('.photo-close').addEventListener('click',()=>photoDialog.close());
-photoDialog.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();showPhoto(photoIndex+1);}if(e.key==='ArrowLeft'){e.preventDefault();showPhoto(photoIndex-1);}});
-photoDialog.addEventListener('close',()=>document.body.classList.remove('modal-open'));
-for(const modal of [photoDialog])modal.addEventListener('click',e=>{const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();});
-
-// Roving focus keeps both explorers operable with arrows, Home, End and Tab.
-function bindTabs(buttons, onSelect) {
-  const items=[...buttons];
-  items.forEach((button,index)=>{
-    button.addEventListener('click',()=>onSelect(index));
-    button.addEventListener('keydown',event=>{
-      let next=index;
-      if(['ArrowRight','ArrowDown'].includes(event.key)) next=(index+1)%items.length;
-      else if(['ArrowLeft','ArrowUp'].includes(event.key)) next=(index-1+items.length)%items.length;
-      else if(event.key==='Home') next=0;
-      else if(event.key==='End') next=items.length-1;
-      else return;
-      event.preventDefault();onSelect(next);items[next].focus({preventScroll:Boolean(items[next].closest('.tour-room-list'))});
-    });
-  });
-}
-const tourTabs=[...document.querySelectorAll('[data-tour]')];
-const tourDescriptions={
-  0:'Steel blue, warm wood and a familiar space at the front desk. Explore the clinic’s real rooms at your own pace.',
-  1:'See the bright treatment room and dental chair before you arrive. Ask the team about any detail you would like explained.',
-  2:'Blue seating, warm wood and daylight in the clinic’s waiting lounge.',
-  3:'Look for the Skylight Dental Centre sign above Prakash Stores at 90 Madhukunj, Aundh Road.'
-};
-let selectedRoom=-1;
-function selectRoom(index) {
-  if(index===selectedRoom)return;
-  selectedRoom=index;
-  const selected=tourTabs[index],galleryIndex=Number(selected.dataset.tour),item=gallery[galleryIndex];
-  tourTabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(i===index));tab.tabIndex=i===index?0:-1;});
-  document.getElementById('tour-panel').setAttribute('aria-labelledby',selected.id);
-  const image=document.getElementById('tour-image');image.src=item.src;image.alt=item.alt;
-  const button=document.getElementById('tour-image-button');button.dataset.gallery=String(galleryIndex);button.setAttribute('aria-label','Enlarge photograph: '+selected.querySelector('span').textContent);
-  document.getElementById('tour-title').textContent=item.title;
-  document.getElementById('tour-description').textContent=tourDescriptions[galleryIndex];
-  document.getElementById('tour-count').textContent=`${index+1} / ${tourTabs.length}`;
-  const list=selected.parentElement;
-  if(list.getAttribute('aria-orientation')==='horizontal')list.scrollTo({left:selected.offsetLeft-list.offsetLeft-(list.clientWidth-selected.clientWidth)/2,behavior:'instant'});
-  if(tourTrack.classList.contains('scroll-ready'))fitTourPanel();
-}
-const tourTrack=document.querySelector('.tour-scroll-track');
-const tourPanel=tourTrack.querySelector('.guided-tour');
-let tourTop=0,tourTravel=0,tourScrollFrame=0;
-function fitTourPanel(){
-  const available=innerHeight-tourTop-(innerWidth<=800?106:90);
-  const overflow=tourPanel.getBoundingClientRect().height-available;
-  if(overflow>0){
-    const height=parseFloat(tourTrack.style.getPropertyValue('--tour-image-height'));
-    tourTrack.style.setProperty('--tour-image-height',Math.max(100,height-overflow)+'px');
-  }
-  tourTrack.style.setProperty('--tour-panel-height',tourPanel.getBoundingClientRect().height+'px');
-}
-function updateTourFromScroll(){
-  tourScrollFrame=0;
-  if(innerWidth<=800)return;
-  const progress=THREE.MathUtils.clamp((tourTop-tourTrack.getBoundingClientRect().top)/tourTravel,0,1);
-  selectRoom(Math.round(progress*(tourTabs.length-1)));
-}
-function configureTour(){
-  tourTop=document.querySelector('.header').getBoundingClientRect().height+16;
-  const mobile=innerWidth<=800;
-  if(mobile){
-    tourTrack.classList.remove('scroll-ready');
-    tourTrack.style.removeProperty('--tour-panel-height');
-    tourTrack.style.removeProperty('--tour-travel');
-    tourTrack.style.removeProperty('--tour-image-height');
-    return;
-  }
-  const available=innerHeight-tourTop-(mobile?106:90);
-  const imageHeight=Math.max(150,available-(mobile?280:155));
-  tourTravel=Math.max(380,innerHeight*.65)*(tourTabs.length-1);
-  tourTrack.style.setProperty('--tour-top',tourTop+'px');
-  tourTrack.style.setProperty('--tour-image-height',imageHeight+'px');
-  tourTrack.style.setProperty('--tour-travel',tourTravel+'px');
-  tourTrack.classList.add('scroll-ready');
-  fitTourPanel();
-  updateTourFromScroll();
-}
-function chooseRoom(index){
-  selectRoom(index);
-  if(innerWidth<=800)return;
-  const start=scrollY+tourTrack.getBoundingClientRect().top-tourTop;
-  window.scrollTo({top:start+tourTravel*index/(tourTabs.length-1),behavior:reducedMotion.matches?'instant':'smooth'});
-}
-bindTabs(tourTabs,chooseRoom);selectRoom(0);
-window.addEventListener('scroll',()=>{if(!tourScrollFrame)tourScrollFrame=requestAnimationFrame(updateTourFromScroll);},{passive:true});
-window.addEventListener('resize',configureTour);
-configureTour();
-document.fonts.ready.then(configureTour);
-const explorerBreakpoint=matchMedia('(max-width:800px)');
-function setOrientations(){for(const list of document.querySelectorAll('.tour-room-list'))list.setAttribute('aria-orientation',explorerBreakpoint.matches?'horizontal':'vertical');}
-explorerBreakpoint.addEventListener('change',setOrientations);setOrientations();
+setupGallery();
 
 const dock=document.querySelector('.contact-dock');
 placeContactDock(dock);
@@ -292,15 +174,17 @@ try {
   reducedMotion.addEventListener('change',()=>{px=0;py=0;tiltX=0;tiltY=0;model.position.set(0,.08,0);setMotionUI();});
   const hero=document.querySelector('.hero');
   const resetPointer=()=>{px=0;py=0;};
-  hero.addEventListener('pointermove',e=>{
+  const trackPointer=e=>{
     if(reducedMotion.matches||manualPause)return;
     const rect=e.pointerType==='touch'?stage.getBoundingClientRect():hero.getBoundingClientRect();
-    const width=e.pointerType==='touch'?rect.width:rect.width;
-    const height=e.pointerType==='touch'?rect.height:rect.height;
+    const {width,height}=rect;
     px=THREE.MathUtils.clamp((e.clientX-rect.left)/width*2-1,-1,1);
     py=THREE.MathUtils.clamp((e.clientY-rect.top)/height*2-1,-1,1);
-  },{passive:true});
-  hero.addEventListener('pointerleave',resetPointer);
+  };
+  hero.addEventListener('pointermove',trackPointer,{passive:true});
+  stage.addEventListener('pointerdown',trackPointer,{passive:true});
+  hero.addEventListener('pointerleave',event=>{if(event.pointerType!=='touch')resetPointer();});
+  stage.addEventListener('pointercancel',resetPointer,{passive:true});
   stage.addEventListener('pointerup',()=>{if(matchMedia('(pointer:coarse)').matches)setTimeout(resetPointer,450);});
   window.addEventListener('blur',resetPointer);
   const visibilityObserver=new IntersectionObserver(es=>{visible=es[0].isIntersecting;},{threshold:0});visibilityObserver.observe(stage);

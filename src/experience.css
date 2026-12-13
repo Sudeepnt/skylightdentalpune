@@ -400,3 +400,162 @@ body .footer-bottom,body[data-page] .footer-bottom,body[data-page].dock-visible 
 .contact-dock-slot{position:relative;height:0}
 .dock-visible .contact-dock-slot{height:calc(var(--contact-bar-height,75px) + 10px + env(safe-area-inset-bottom,0px))}
 .contact-dock.at-page-end{position:absolute;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+
+/* Local editorial preview: let the founders carry the doctor introduction. */
+.hero-founders{display:inline-flex;align-items:center;gap:13px;margin-top:22px;padding:10px 0;color:var(--blue);text-align:left}
+.hero-founder-faces{display:flex;align-items:center;flex:none;padding-right:2px}
+.hero-founder-faces>img,.hero-founder-faces>span{display:block;width:42px;height:42px;border:2px solid #f4f7f8;border-radius:50%;object-fit:cover}
+.hero-founder-faces>span{display:grid;place-items:center;margin-left:-10px;background:#dce8ee;color:#315e7b;font:500 12px/1 var(--sans)}
+.hero-founders strong{display:block;font:500 14px/1.4 var(--sans);text-decoration:underline;text-underline-offset:5px;text-decoration-color:#9db6c7}
+.hero-founders small{display:block;color:#526775;font:400 12px/1.5 var(--sans);margin-top:5px}
+.hero-founders:hover strong{text-decoration-color:#2f6690}
+
+/* Photography-led founder introduction, immediately after the 3D hero. */
+.doctor-story{position:relative;isolation:isolate;min-height:clamp(650px,78vh,900px);display:flex;align-items:center;background:#18374d;overflow:hidden;color:#fff}
+.doctor-story>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:40% 45%;filter:grayscale(1)}
+.doctor-story-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 15%,rgba(11,29,42,.12) 36%,rgba(11,29,42,.75) 63%,rgba(11,29,42,.91));pointer-events:none}
+.doctor-story-content{width:42%;margin:70px 7% 80px 51%;max-width:680px}
+.doctor-story .eyebrow{color:#dce6ed;font-size:12px;letter-spacing:.16em;margin-bottom:28px}
+.doctor-story h2{color:#fff;font-size:clamp(42px,4.5vw,68px);line-height:1.05;letter-spacing:-.045em}
+.doctor-story h2 em{color:#e0c596}
+.doctor-story .doctor-story-message{color:#f5f6f6;font-size:clamp(19px,1.65vw,26px);line-height:1.65;margin:28px 0 32px;max-width:30ch}
+.doctor-story-signoff{padding-top:24px;border-top:1px solid #ffffff66}
+.doctor-story-signoff>span{display:block;color:#fff;font:400 clamp(18px,1.6vw,24px)/1.45 var(--serif)}
+.doctor-story-signoff>small{display:block;color:#d0dee7;font-size:13px;margin-top:6px}
+.concept-image-note{position:absolute;bottom:15px;left:24px;color:#fff;font:400 12px/1.5 var(--sans);background:#18374d99;padding:4px 9px;border-radius:2px}
+.doctor-introduction{background:#fff;padding-block:110px}
+.doctor-intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(45px,8vw,120px);align-items:center}
+.doctor-intro-copy{min-width:0;padding-block:20px}
+.doctor-intro-copy .eyebrow{font-size:12px;margin-bottom:23px}
+.doctor-intro-copy h2{font-size:clamp(42px,4.7vw,70px);line-height:1.09;margin:0 0 28px;letter-spacing:-.045em}
+.doctor-intro-copy .doctor-intro-speciality{font:500 clamp(16px,1.4vw,20px)/1.6 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#324c60;margin-bottom:26px}
+.doctor-intro-copy>p{font-size:17px;line-height:1.8;max-width:47ch}
+.doctor-intro-points{padding:0;margin:28px 0 34px;list-style:none;display:grid;gap:17px;color:#263d4b;font-size:16px;line-height:1.7}
+.doctor-intro-points li{position:relative;padding-left:24px}
+.doctor-intro-points li::before{content:'';position:absolute;left:0;top:11px;width:7px;height:7px;background:#9a743b;transform:rotate(45deg)}
+.doctor-intro-copy .button{font-size:14px;min-height:52px;padding:15px 24px;margin-top:8px;border-radius:0}
+.doctor-intro-visual{min-width:0;margin:0}
+.doctor-arch{aspect-ratio:4/5;border-radius:48% 48% 0 0;overflow:hidden;padding:9px;border:1px solid #d7e0e6;background:#fff}
+.doctor-arch img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%;border-radius:48% 48% 0 0}
+.doctor-intro-visual figcaption{font-size:12px;line-height:1.6;color:#647986;text-align:center;margin-top:15px}
+.doctor-introduction-deepa{padding-top:40px}
+.doctor-introduction-deepa .doctor-intro-visual{order:-1}
+.doctor-intro-copy .doctor-intro-clinic-note{margin-top:22px;color:#2f6690;font:400 clamp(22px,2.3vw,31px)/1.4 var(--serif)}
+.doctor-intro-copy .doctor-profile-pending{font-size:13px;line-height:1.7;margin-top:22px;color:#667985}
+.doctor-introduction-deepa .button{margin-top:26px}
+.care-philosophy{position:relative;isolation:isolate;overflow:hidden;background:#f2f6f8;padding-block:100px}
+.care-philosophy-backdrop{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);opacity:.08}
+.care-philosophy::before{content:'';position:absolute;inset:0;z-index:-1;background:#f2f6f8c9}
+.care-philosophy-heading{text-align:center;max-width:920px;margin:0 auto 62px}
+.care-philosophy-heading .eyebrow{font-size:12px;margin-bottom:22px}
+.care-philosophy-heading h2{font-size:clamp(40px,4.3vw,64px);line-height:1.15;letter-spacing:-.04em}
+.care-philosophy-heading>p:last-child{font-size:16px;line-height:1.7;margin-top:24px}
+.care-philosophy-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(35px,5vw,80px)}
+.care-philosophy-columns article{min-width:0}
+.care-philosophy-columns svg{width:62px;height:62px;stroke:#2f6690;stroke-width:1;margin-bottom:22px}
+.care-philosophy-columns h3{font:400 clamp(25px,2.3vw,33px)/1.15 var(--serif);color:#2f6690;letter-spacing:-.025em;margin-bottom:20px}
+.care-philosophy-columns p{font-size:16px;line-height:1.85;color:#445d6e}
+.care-philosophy-action{text-align:center;margin-top:54px}
+.care-philosophy-action .button{font-size:14px;border-radius:0;min-height:52px}
+@media(max-width:1000px){.doctor-story-content{margin-left:48%;width:46%;margin-right:6%}.doctor-story h2{font-size:46px}.doctor-intro-grid{gap:40px}.doctor-introduction{padding-block:80px}.doctor-introduction-deepa{padding-top:20px}.doctor-intro-copy h2{font-size:44px}.doctor-intro-copy>p{font-size:16px}.care-philosophy-columns{gap:30px}.care-philosophy-columns h3{font-size:27px}}
+@media(max-width:700px){
+ .doctor-story{display:flex;flex-direction:column;align-items:stretch;min-height:0;overflow:hidden}
+ .doctor-story>img{position:static;width:100%;height:clamp(300px,86vw,460px);object-fit:cover;object-position:22% 45%;filter:grayscale(1)}
+ .doctor-story-shade{display:none}
+ .doctor-story-content{width:auto;max-width:none;margin:0;padding:32px 24px 42px}
+ .doctor-story .eyebrow{font-size:11px;margin-bottom:20px}
+ .doctor-story h2{font-size:clamp(38px,9vw,50px)}
+ .doctor-story .doctor-story-message{font-size:19px;max-width:none;margin:24px 0}
+ .doctor-story-signoff{padding-top:20px}.doctor-story-signoff>span{font-size:20px}
+ .concept-image-note{position:static;order:3;font-size:11px;margin:0 24px 18px;padding:0;background:transparent;color:#bfd0dc}
+ .doctor-introduction{padding-block:58px}.doctor-intro-grid{grid-template-columns:1fr;gap:32px}
+ .doctor-intro-copy{padding:0}.doctor-intro-copy .eyebrow{font-size:11px;margin-bottom:18px}
+ .doctor-intro-copy h2{font-size:clamp(38px,9.5vw,52px);margin-bottom:23px}
+ .doctor-intro-copy .doctor-intro-speciality{font-size:16px;line-height:1.6;margin-bottom:22px}
+ .doctor-intro-points{gap:15px;margin:24px 0}.doctor-intro-copy .button{width:100%}
+ .doctor-intro-visual{width:100%;max-width:520px;justify-self:center}.doctor-arch{aspect-ratio:4/5;padding:7px}
+ .doctor-introduction-deepa{padding-top:10px}.doctor-introduction-deepa .doctor-intro-visual{order:0}
+ .doctor-intro-copy .doctor-intro-clinic-note{font-size:26px}
+ .care-philosophy{padding-block:62px}.care-philosophy-heading{margin-bottom:40px}.care-philosophy-heading h2{font-size:clamp(35px,8.8vw,48px)}
+ .care-philosophy-columns{grid-template-columns:1fr;gap:34px}.care-philosophy-columns article{display:grid;grid-template-columns:50px minmax(0,1fr);column-gap:20px}
+ .care-philosophy-columns svg{width:48px;height:48px;grid-row:1/3;margin:0}.care-philosophy-columns h3{font-size:28px;margin-bottom:14px}
+ .care-philosophy-columns p{grid-column:2}.care-philosophy-action{margin-top:40px}.care-philosophy-action .button{width:100%}
+}
+
+/* Set the founders’ message as an editorial passage over the portrait. */
+.doctor-story .doctor-story-heading{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.doctor-story .doctor-story-message{font:400 italic clamp(27px,2.65vw,40px)/1.45 var(--serif);letter-spacing:-.025em;max-width:26ch;margin:0 0 34px;padding-left:25px;border-left:2px solid #fffffff0}
+.doctor-story-signoff{margin-left:27px}
+@media(max-width:1000px) and (min-width:701px){.doctor-story .doctor-story-message{font-size:29px;line-height:1.42;padding-left:20px}.doctor-story-signoff{margin-left:22px}}
+@media(max-width:700px){.doctor-story .doctor-story-message{font-size:27px;line-height:1.45;max-width:none;padding-left:19px;margin-bottom:26px}.doctor-story-signoff{margin-left:21px}.doctor-story-content{padding-top:30px}}
+
+/* A left-side navigation rail and a drawer, rather than a top dropdown. */
+:root{--navigation-rail-width:84px}
+body{padding-left:var(--navigation-rail-width)}
+html{scroll-padding-top:26px}
+.topline{display:none}
+.header.side-rail{position:fixed;inset:0 auto 0 0;width:var(--navigation-rail-width);height:100dvh;border:0;border-right:1px solid #d9e2e7;background:#fff;backdrop-filter:none;z-index:40}
+.side-rail .nav{width:100%;height:100%;padding:28px 10px 22px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:36px}
+.side-rail .brand{display:flex;align-items:center;justify-content:center;margin:0}
+.side-rail .brand .brand-icon{width:43px;height:43px}
+.side-rail .brand .brand-wordmark{display:none}
+.side-rail .menu-button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;width:52px;height:64px;min-height:44px;margin:0;padding:8px 4px;border:0;background:transparent;color:#2f6690}
+.side-rail .menu-button>span{display:block;height:1px;width:26px;background:currentColor;transform:none}
+.side-rail .menu-button>small{display:block;font:500 12px/1.4 var(--sans);margin-top:5px;color:#526775}
+.rail-contact{margin-top:auto;display:flex;flex-direction:column;gap:24px;align-items:center}
+.rail-contact>a{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;color:#446a84;min-width:44px;min-height:44px}
+.rail-contact svg{width:20px;height:20px}
+.menu-scrim{position:fixed;inset:0;z-index:89;background:rgba(12,29,42,.52);backdrop-filter:blur(4px)}
+.nav-links.site-menu{position:fixed;inset:0 auto 0 0;z-index:90;width:min(410px,calc(100% - 24px));height:100dvh;max-height:100dvh;overflow-y:auto;overscroll-behavior:contain;background:#15364e;color:#fff;margin:0;border:0;padding:26px 30px 28px;display:flex;flex-direction:column;gap:0;justify-content:flex-start;box-shadow:12px 0 60px #10283c33;animation:site-menu-enter .28s cubic-bezier(.2,.7,.2,1) both}
+.site-menu-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:34px}
+.drawer-brand{display:flex;align-items:center;gap:10px}
+.drawer-brand>img:first-child{width:34px;height:34px;object-fit:contain}
+.drawer-brand>img:last-child{width:140px;height:auto;object-fit:contain}
+.menu-close{width:44px;height:44px;flex:none;display:grid;place-items:center;padding:0;border:1px solid #ffffff66;border-radius:50%;background:transparent;color:#fff;font:300 29px/1 var(--sans)}
+.site-menu-label{color:#adc4d5;font:500 11px/1.5 var(--sans);letter-spacing:.17em;margin:0 0 14px}
+.site-menu-links{display:flex;flex-direction:column;gap:0}
+.nav-links.site-menu .site-menu-links>a{display:block;font:400 clamp(22px,2vw,27px)/1.3 var(--serif);padding:11px 0;color:#f4f7f8;border-bottom:1px solid #ffffff20;letter-spacing:-.025em}
+.nav-links.site-menu a::after{display:none}
+.nav-links.site-menu .site-menu-links>a:hover,.nav-links.site-menu .site-menu-links>a[aria-current]{color:#e0c596}
+.site-menu-doctors{display:flex;flex-direction:column;gap:8px;padding:13px 0 16px 16px;border-bottom:1px solid #ffffff20}
+.nav-links.site-menu .site-menu-doctors>a{font:400 14px/1.6 var(--sans);color:#bcd0de}
+.nav-links.site-menu .site-menu-doctors>a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.site-menu-footer{display:flex;flex-direction:column;align-items:start;gap:15px;padding-top:28px;margin-top:auto}
+.site-menu-footer .button{width:100%;background:#fff;color:#214d6c;border-color:#fff;font-size:14px;min-height:50px}
+.nav-links.site-menu .site-menu-footer>a{color:#fff;font:400 16px/1.5 var(--sans)}
+.site-menu-footer>p{font:400 13px/1.7 var(--sans);color:#adc4d5}
+body.navigation-open{overflow:hidden}
+body.navigation-open .contact-dock{visibility:hidden;pointer-events:none}
+@keyframes site-menu-enter{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+@media(min-width:1001px){.contact-dock:not(.at-page-end){left:calc(50% + 42px);max-width:calc(100% - 114px)}}
+@media(max-width:1000px){
+ body{padding-left:0;padding-top:56px}
+ html{scroll-padding-top:80px}
+ .header.side-rail{inset:0 0 auto;width:100%;height:56px;border-right:0;border-bottom:1px solid #e5ebee}
+ .side-rail .nav{width:calc(100% - 40px);margin-inline:auto;padding:0;flex-direction:row;justify-content:space-between;gap:16px}
+ .side-rail .brand .brand-icon{width:29px;height:32px}
+ .side-rail .brand .brand-wordmark{display:block;width:110px}
+ .side-rail .brand{gap:8px}
+ .side-rail .menu-button{width:44px;height:44px;min-height:44px;padding:8px;gap:7px;margin:0}
+ .side-rail .menu-button>small{display:none}
+ .rail-contact{display:none}
+ .nav-links.site-menu{padding:24px}
+ .site-menu-heading{margin-bottom:28px}
+}
+@media(max-width:520px){body{padding-top:51px}.header.side-rail{height:51px}.nav-links.site-menu{padding:20px 23px 28px}.site-menu-heading{gap:10px}.drawer-brand>img:last-child{width:130px}.site-menu-footer{padding-top:24px}}
+@media(prefers-reduced-motion:reduce){.nav-links.site-menu{animation:none}}
+
+/* Keep the logo and menu in the top header; only the drawer opens at the left. */
+:root{--navigation-rail-width:0px}
+body{padding-left:0;padding-top:70px}
+html{scroll-padding-top:94px}
+.header.side-rail{inset:0 0 auto;width:100%;height:70px;border-right:0;border-bottom:1px solid #e5ebee;background:#ffffffed;backdrop-filter:blur(16px)}
+.side-rail .nav{width:min(1280px,calc(100% - 112px));margin-inline:auto;height:100%;padding:0;flex-direction:row;justify-content:space-between;gap:20px}
+.side-rail .brand{gap:10px;justify-content:start}
+.side-rail .brand .brand-icon{width:38px;height:42px}
+.side-rail .brand .brand-wordmark{display:block;width:124px}
+.side-rail .menu-button{width:48px;height:48px;min-height:44px;margin-left:auto;padding:8px;gap:7px}
+.side-rail .menu-button>small,.rail-contact{display:none}
+.contact-dock:not(.at-page-end){left:50%;max-width:calc(100% - 30px)}
+@media(max-width:1000px){body{padding-top:56px}.header.side-rail{height:56px}.side-rail .nav{width:calc(100% - 48px)}.side-rail .brand .brand-icon{width:29px;height:32px}.side-rail .brand .brand-wordmark{width:110px}.side-rail .menu-button{width:44px;height:44px}.contact-dock:not(.at-page-end){max-width:calc(100% - 22px)}}
+@media(max-width:520px){body{padding-top:51px}.header.side-rail{height:51px}.side-rail .nav{width:calc(100% - 40px)}}

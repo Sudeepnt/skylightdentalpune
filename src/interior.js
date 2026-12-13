@@ -1,9 +1,10 @@
+import {setupGallery} from './gallery.js';
+import {setupNavigation} from './navigation.js';
 import {placeContactDock} from './dock-placement.js';
-const navToggle=document.querySelector('.menu-button');
-const navLinks=document.querySelector('.nav-links');
-navToggle?.addEventListener('click',()=>{const open=navToggle.getAttribute('aria-expanded')!=='true';navToggle.setAttribute('aria-expanded',String(open));navToggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');navLinks.classList.toggle('open',open);});
+const {navLinks}=setupNavigation();
+setupGallery();
 const page=document.body.dataset.page;
-const currentKey={about:'about',doctors:'doctors',services:'services',infrastructure:'infrastructure','patient-stories':'stories',blogs:'blogs','contact-us':'contact-us'}[page];
+const currentKey={about:'about',doctors:'doctors',services:'services',contact:'contact',infrastructure:'infrastructure','patient-stories':'stories',blogs:'blogs','contact-us':'contact-us'}[page.startsWith('services/')?'services':page];
 for(const link of document.querySelectorAll('.nav-links [data-nav]'))if(link.dataset.nav===currentKey)link.setAttribute('aria-current','page');
 if(page==='contact')document.querySelector('.nav>.button')?.setAttribute('aria-current','page');
 document.getElementById('year').textContent=new Date().getFullYear();

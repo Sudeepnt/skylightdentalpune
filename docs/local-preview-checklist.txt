@@ -1,0 +1,55 @@
+LOCAL DESIGN PREVIEW — 13 December 2026
+
+Preview: http://127.0.0.1:4173/
+Original homepage comparison: http://127.0.0.1:4173/original/
+Base revision: b7d6b85. The user subsequently requested publication to main.
+
+RECENT REQUESTS COMPLETED TOGETHER
+1. Preserve the interactive 3D tooth hero and supplied Skylight identity.
+2. Introduce both founders early: full-width founder message, then large
+   photographs beside equipment and individual introductions.
+3. Use the client's supplied philosophy, vision, mission and core values.
+4. Keep the logo and hamburger in the top header. Open only the menu drawer
+   from the LEFT; no permanent side rail or desktop content offset.
+5. Place TAKE A LOOK AROUND directly after OUR DIRECTION.
+6. Show all five actual clinic photographs in one responsive collage.
+   Remove the pinned/scroll-switched walkthrough. Each photo can enlarge.
+7. Redesign every existing interior page around photography, shorter passages,
+   clear groups and real links. Add concise pages for Prevent, Restore,
+   Rehabilitate and Enhance. Keep the established colours and fonts.
+8. Keep the work local and preserve the original homepage for comparison.
+
+REFERENCE REVIEW
+Reviewed the Heights Dental Gallery homepage, doctor, team, difference,
+services, new-patient, contact and blog pages, plus preventive, restorative,
+cosmetic and implant examples. Checked the homepage and services page in a
+390px mobile browser. Applied the photographic introductions, doctor-led
+flow, short service groups, photo collage and compact mobile structure.
+Source: https://www.theheightsdentalgallery.com/
+
+BROWSER VERIFICATION
+Chromium, 12 pages at widths 320, 390, 768 and 1440 (48 combinations):
+- All pages return HTTP 200.
+- No horizontal overflow, duplicate IDs, broken embedded images or JS errors.
+- One H1 on each page. Top header stays at the top; no left content padding.
+- All internal links and anchor destinations resolve.
+- Left drawer opens, Escape closes it, booking from drawer closes the menu.
+- Booking defaults to the current local date (Asia/Kolkata).
+- Booking header/close button stay visible while the form body scrolls.
+- Service booking keeps the selected care option.
+- Clinic photos open the correct lightbox; next/previous and Escape work.
+- Tooth responds to a phone tap; reduced motion freezes its rotation.
+- Original comparison page returns HTTP 200.
+- npm run build and git diff --check pass.
+
+PHOTOGRAPHY AND CONTENT LIMITS
+The five clinic interior images are from the clinic's Google Business listing.
+The new founder/editorial photographs are AI-assisted local-preview concepts,
+labelled on the page. The illustrative female dentist is NOT Dr. Deepa's real
+portrait. Replace concept imagery with approved clinic photography before
+publication. See assets/concept-photography.md.
+Dr. Deepa's credentials and research publication details remain unverified;
+no credentials, papers, patient reviews or treatment results were invented.
+
+FOLLOW-UP: restored the shared full-width Book an appointment section before
+the homepage footer, using the same modal booking form as the interior pages.

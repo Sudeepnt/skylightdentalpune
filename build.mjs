@@ -3,6 +3,7 @@ import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {pages,cover} from './src/interior-pages.js';
+import {clinicGallery,serviceOverview} from './src/presentation.js';
 process.chdir(path.dirname(fileURLToPath(import.meta.url)));
 await mkdir('dist',{recursive:true});
 await mkdir('fonts',{recursive:true});
@@ -20,10 +21,13 @@ catch {
   await writeFile('fonts/embedded.css',fontCSS);
 }
 const js=await build({absWorkingDir:process.cwd(),entryPoints:['src/main.js'],bundle:true,minify:true,write:false,format:'iife',target:['es2020'],legalComments:'inline'});
-const css=await transform((await readFile('src/styles.css','utf8'))+'\n'+(await readFile('src/experience.css','utf8')),{loader:'css',minify:true});
+const css=await transform((await readFile('src/styles.css','utf8'))+'\n'+(await readFile('src/experience.css','utf8'))+'\n'+(await readFile('src/presentation.css','utf8')),{loader:'css',minify:true});
 let html=await readFile('src/index.html','utf8');
-const rawHtml=html;
 const pageSections=await readFile('src/page-sections.html','utf8');
+const closing=pageSections.match(/<section class="closing[^"]*"[\s\S]*?<\/section>/)?.[0];
+if(!closing)throw new Error('Missing shared appointment section');
+html=html.replace('<!-- CLINIC_GALLERY -->',clinicGallery()).replace('<!-- SERVICE_OVERVIEW -->',serviceOverview({home:true})).replace('<!-- APPOINTMENT_CTA -->',closing);
+const rawHtml=html;
 const sectionSource=rawHtml+'\n'+pageSections;
 const embeddedAssets=new Map();
 for(const match of html.matchAll(/asset:([a-z-]+)/g)) {
@@ -49,15 +53,16 @@ const prelude=rawHtml.slice(rawHtml.indexOf('<a class="skip"'),rawHtml.indexOf('
 const footer=rawHtml.match(/<footer>[\s\S]*?<\/footer>/)?.[0];
 const contact=rawHtml.match(/<dialog id="contact-dialog"[\s\S]*?<\/dialog>/)?.[0];
 const dock=rawHtml.match(/<nav class="contact-dock"[\s\S]*?<\/nav>/)?.[0] || '';
-const closing=pageSections.match(/<section class="closing[^"]*"[\s\S]*?<\/section>/)?.[0] || '';
+const photoDialog=rawHtml.match(/<dialog id="photo-dialog"[\s\S]*?<\/dialog>/)?.[0] || '';
+const galleryData=rawHtml.match(/<script type="application\/json" id="gallery-data">[\s\S]*?<\/script>/)?.[0] || '';
 function section(id){const found=sectionSource.match(new RegExp(`<section class="[^"]*" id="${id}"[\\s\\S]*?<\\/section>`));if(!found)throw new Error('Missing section '+id);return found[0];}
 for(const [slug,page] of Object.entries(pages)){
   const title=`${page.label} — Skylight Dental Centre, Pune`;
   let head=rawHtml.slice(0,rawHtml.indexOf('</head>')+7)
     .replace(/<title>[\s\S]*?<\/title>/,`<title>${title}</title>`)
     .replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${page.description}">`);
-  const main=`<main id="main" class="page-main">${cover(page.number,page.label,page.title,page.description)}${page.sections.map(section).join('')}${page.extra}${closing}</main>`;
-  let pageHtml=head+`<body data-page="${slug}">`+prelude+main+footer+contact+dock+`<script>${interiorScript}</script></body></html>`;
+  const main=`<main id="main" class="page-main">${cover(page.number,page.label,page.title,page.description,page.image,page.imageNote)}${page.before||''}${page.sections.map(section).join('')}${page.extra}${closing}</main>`;
+  let pageHtml=head+`<body data-page="${slug}">`+prelude+main+footer+contact+photoDialog+galleryData+dock+`<script>${interiorScript}</script></body></html>`;
   pageHtml=pageHtml.replace(/asset:([a-z-]+)/g,(_,name)=>{const asset=embeddedAssets.get(name);if(!asset)throw new Error('Missing asset '+name);return asset;});
   pageHtml=pageHtml.replace('/* INLINE_FONTS */',()=>fontCSS).replace('/* INLINE_STYLES */',()=>css.code);
   for(const dir of ['dist','public']){await mkdir(`${dir}/${slug}`,{recursive:true});await writeFile(`${dir}/${slug}/index.html`,pageHtml);}
