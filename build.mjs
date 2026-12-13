@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {pages,cover} from './src/interior-pages.js';
 import {clinicGallery,serviceOverview} from './src/presentation.js';
+import {assertClinicLocation} from './src/clinic-location.js';
 process.chdir(path.dirname(fileURLToPath(import.meta.url)));
 await mkdir('dist',{recursive:true});
 await mkdir('fonts',{recursive:true});
@@ -28,6 +29,7 @@ const closing=pageSections.match(/<section class="closing[^"]*"[\s\S]*?<\/sectio
 if(!closing)throw new Error('Missing shared appointment section');
 html=html.replace('<!-- CLINIC_GALLERY -->',clinicGallery()).replace('<!-- SERVICE_OVERVIEW -->',serviceOverview({home:true})).replace('<!-- APPOINTMENT_CTA -->',closing);
 const rawHtml=html;
+assertClinicLocation(rawHtml,{requireMap:true});
 const sectionSource=rawHtml+'\n'+pageSections;
 const embeddedAssets=new Map();
 for(const match of html.matchAll(/asset:([a-z-]+)/g)) {
@@ -63,6 +65,7 @@ for(const [slug,page] of Object.entries(pages)){
     .replace(/<meta name="description" content="[^"]*">/,`<meta name="description" content="${page.description}">`);
   const main=`<main id="main" class="page-main">${cover(page.number,page.label,page.title,page.description,page.image,page.imageNote)}${page.before||''}${page.sections.map(section).join('')}${page.extra}${closing}</main>`;
   let pageHtml=head+`<body data-page="${slug}">`+prelude+main+footer+contact+photoDialog+galleryData+dock+`<script>${interiorScript}</script></body></html>`;
+  assertClinicLocation(pageHtml,{requireMap:page.sections.includes('visit')});
   pageHtml=pageHtml.replace(/asset:([a-z-]+)/g,(_,name)=>{const asset=embeddedAssets.get(name);if(!asset)throw new Error('Missing asset '+name);return asset;});
   pageHtml=pageHtml.replace('/* INLINE_FONTS */',()=>fontCSS).replace('/* INLINE_STYLES */',()=>css.code);
   for(const dir of ['dist','public']){await mkdir(`${dir}/${slug}`,{recursive:true});await writeFile(`${dir}/${slug}/index.html`,pageHtml);}

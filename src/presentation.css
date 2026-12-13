@@ -139,3 +139,8 @@ body[data-page="services"] .visual-cover .cover-photo>img,body[data-page^="servi
 
 .page-invitation .appointment-caption{color:#dce7ee;font:400 15px/1.7 var(--sans);margin-top:20px}
 @media(max-width:700px){.page-invitation .appointment-caption{font-size:14px;margin-top:18px}.page-invitation>.container>div{width:100%}}
+
+/* Alternate homepage chapters; both founder profiles form one white chapter. */
+body:not([data-page])>main{--chapter-tint:#f2f6f8}
+body:not([data-page])>main>:is(#home,#meet-akash,#meet-deepa,#clinic,#services){background-color:#fff}
+body:not([data-page])>main>:is(#vision-mission,#care-philosophy,#about,#visit){background-color:var(--chapter-tint)}

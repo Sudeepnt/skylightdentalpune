@@ -11,7 +11,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 // The current chapter is underlined as visitors move down the homepage.
 const sectionToNav={
   home:'home','vision-mission':'direction',about:'about',doctors:'doctors','meet-akash':'doctors','meet-deepa':'doctors','care-philosophy':'about',services:'services',
-  clinic:'infrastructure','first-visit':'contact',visit:'contact-us'
+  clinic:'infrastructure',visit:'contact-us'
 };
 const navTargets=[...document.querySelectorAll('main section[id]')]
   .map(section=>[section,sectionToNav[section.id]]).filter(([,nav])=>nav);

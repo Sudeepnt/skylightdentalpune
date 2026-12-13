@@ -42,7 +42,9 @@ keys, Escape, and native modal focus management.
 
 Dr. Deepa's approved bio and the clinic's approved sterilization protocol remain
 for the clinic to supply. The biography placeholder is explicitly identified.
-Sunday opening is left for direct confirmation.
+Google Business listing verified 13 December 2026: Mon–Sat 10am–8pm; Sunday closed.
+The map uses Google’s exact business embed (CID 12388274428330224079),
+not a free-text search. Directions target the same verified listing.
 
 ACCESSIBILITY AND MOTION
 Semantic landmarks, a skip link, keyboard focus styles, native FAQ disclosures,

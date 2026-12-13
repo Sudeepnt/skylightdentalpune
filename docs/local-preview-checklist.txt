@@ -53,3 +53,25 @@ no credentials, papers, patient reviews or treatment results were invented.
 
 FOLLOW-UP: restored the shared full-width Book an appointment section before
 the homepage footer, using the same modal booking form as the interior pages.
+
+MAP AND CONTACT AUDIT — 13 December 2026 (LOCAL CHANGES ONLY)
+The free-text Google map query resolved to a nearby business. Replaced it with
+the Embed a map HTML retrieved directly from the client's supplied listing.
+Verified clinic: Skylight Dental Centre | Dr. Akash Shetty, Dr. Deepa Shetty
+Google feature: 0x3bc2bf85c9bbddbb:0xabebfdf4e8ada9cf
+CID: 12388274428330224079; coordinates: 18.561987, 73.8329801
+Directions target the same feature. The shared map appears on the homepage
+and Contact us page.
+Verified phone: +91 78759 54448
+Verified address: Office 003, 0 Floor, 90 Madhukunj, Aundh Road, above Prakash
+Stores, QMTI quarters, Range Hills, Pune, Maharashtra 411020.
+Verified hours: Monday–Saturday 10am–8pm; Sunday closed.
+Source: https://share.google/rTUgECoDaGjJ9WEht
+Map corrections were verified locally before the user authorised release.
+
+FOLLOW-UP RELEASE: Removed the custom white map label and Get directions
+overlay. Google’s native map controls remain. The build now validates the
+verified business feature ID and matching schema listing on every page.
+Regression tests reject the previous wrong business, ambiguous search embeds,
+a missing map and conflicting business metadata. User authorised pushing
+all pending local corrections to main.
