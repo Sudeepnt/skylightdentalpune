@@ -1,3 +1,9 @@
+import {clinicMapsUrl} from './clinic-location.js';
+
+export function googleFeedbackLink(){
+ return `<section class="google-reviews section" id="reviews" aria-labelledby="google-reviews-title"><div class="container google-reviews-layout"><div class="google-reviews-copy"><p class="eyebrow">PUBLIC FEEDBACK</p><h2 id="google-reviews-title">Skylight Dental Centre<br><em>on Google.</em></h2><p>View the clinic’s Google profile and read publicly shared reviews.</p></div><a class="button outline" href="${clinicMapsUrl}" target="_blank" rel="noopener noreferrer" aria-label="View Skylight Dental Centre’s Google profile and reviews (opens in a new tab)">View profile &amp; reviews <span aria-hidden="true">↗</span></a></div></section>`;
+}
+
 export const serviceGroups=[
  {slug:'prevent',name:'Prevent',icon:'i-shield',intro:'Routine check-ups and everyday oral health.',image:'founder-deepa-concept',imageNote:'Illustrative concept photograph',focus:['Routine dental check-ups','Oral health conversations','Personalised care planning'],service:'General consultation'},
  {slug:'restore',name:'Restore',icon:'i-tooth',intro:'Care for teeth that need attention.',image:'treatment-room',focus:['Restorative care','Assessment of damaged teeth','A plan explained by your dentist'],service:'Restorative care'},

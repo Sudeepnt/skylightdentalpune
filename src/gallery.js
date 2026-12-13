@@ -11,7 +11,9 @@ export function setupGallery(){
   document.getElementById('photo-title').textContent=photo.title;
   document.getElementById('photo-count').textContent=`${index+1} / ${photographs.length}`;
  };
- for(const button of document.querySelectorAll('.gallery-open'))button.addEventListener('click',()=>{
+ document.addEventListener('click',event=>{
+  const button=event.target.closest('.gallery-open');
+  if(!button)return;
   opener=button;show(Number(button.dataset.gallery));dialog.showModal();document.body.classList.add('modal-open');
  });
  document.getElementById('photo-previous').addEventListener('click',()=>show(index-1));

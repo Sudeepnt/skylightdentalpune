@@ -1,0 +1,14 @@
+[
+  {
+    "file": "ndc-advisory-2026-10-14.pdf",
+    "source": "https://dciindia.gov.in/Admin/NewsArchives/M-2672.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "0ea88a291e0a391701e69760b53af08a7d9b06d5047ec5e4236a92ec344a5f4a"
+  },
+  {
+    "file": "dentists-code-of-ethics-2014.pdf",
+    "source": "https://dciindia.gov.in/Rule_Regulation/Gazette_Notification_reg_DCI_Revised_Dentists_Code_of_Ethics_Regulations_2014_27.06.2014.pdf",
+    "retrieved": "2026-12-13",
+    "sha256": "8d9473ea68c4021da33c3c141f61f4343cdc1d408884ccfab865ed7d96c1e5f2"
+  }
+]

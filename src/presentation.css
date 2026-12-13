@@ -142,5 +142,24 @@ body[data-page="services"] .visual-cover .cover-photo>img,body[data-page^="servi
 
 /* Alternate homepage chapters; both founder profiles form one white chapter. */
 body:not([data-page])>main{--chapter-tint:#f2f6f8}
-body:not([data-page])>main>:is(#home,#meet-akash,#meet-deepa,#clinic,#services){background-color:#fff}
-body:not([data-page])>main>:is(#vision-mission,#care-philosophy,#about,#visit){background-color:var(--chapter-tint)}
+body:not([data-page])>main>:is(#home,#meet-akash,#meet-deepa,#clinic,#services,#visit){background-color:#fff}
+body:not([data-page])>main>:is(#vision-mission,#care-philosophy,#about,#reviews){background-color:var(--chapter-tint)}
+
+/* Philosophy and core values occupy the complete section content width. */
+#about .ethos-statement{grid-template-columns:minmax(0,1fr);gap:18px;width:100%;margin:0 0 44px;padding:0 0 40px;border-top:0}
+#about .ethos-statement h2{font:400 clamp(30px,3.6vw,50px)/1.24 var(--serif);letter-spacing:-.035em;margin:0;max-width:none;color:#203644}
+#about .values-head{display:block;width:100%;margin:0 0 26px;text-align:left}
+#about .values-head .eyebrow{margin:0 0 14px}
+#about .values-head h3{font-size:clamp(28px,3vw,42px);margin:0}
+@media(max-width:700px){#about .ethos-statement{gap:16px;margin-bottom:32px;padding-bottom:30px}#about .values-head{margin-bottom:22px}}
+
+/* A neutral external profile link, without copied patient endorsements. */
+.google-reviews-layout{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.google-reviews-copy{max-width:760px;min-width:0}
+.google-reviews-copy .eyebrow{margin-bottom:18px}
+.google-reviews-copy h2{font-size:clamp(32px,3.3vw,48px);line-height:1.16}
+.google-reviews-copy>p:last-child{font-size:16px;line-height:1.75;max-width:48ch;margin-top:22px}
+.google-reviews-layout>.button{flex:none;min-width:230px;gap:25px}
+@media(max-width:700px){.google-reviews-layout{flex-direction:column;align-items:stretch;gap:28px}.google-reviews-copy h2{font-size:clamp(30px,8vw,43px)}.google-reviews-copy>p:last-child{font-size:15px;margin-top:18px}.google-reviews-layout>.button{width:100%;min-width:0}}
+
+.map-address-link{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:6px;color:var(--blue);font-size:13px;text-decoration:underline;text-underline-offset:4px}

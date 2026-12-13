@@ -1,9 +1,9 @@
 import {build,transform} from 'esbuild';
-import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,rm} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {pages,cover} from './src/interior-pages.js';
-import {clinicGallery,serviceOverview} from './src/presentation.js';
+import {clinicGallery,serviceOverview,googleFeedbackLink} from './src/presentation.js';
 import {assertClinicLocation} from './src/clinic-location.js';
 process.chdir(path.dirname(fileURLToPath(import.meta.url)));
 await mkdir('dist',{recursive:true});
@@ -27,7 +27,7 @@ let html=await readFile('src/index.html','utf8');
 const pageSections=await readFile('src/page-sections.html','utf8');
 const closing=pageSections.match(/<section class="closing[^"]*"[\s\S]*?<\/section>/)?.[0];
 if(!closing)throw new Error('Missing shared appointment section');
-html=html.replace('<!-- CLINIC_GALLERY -->',clinicGallery()).replace('<!-- SERVICE_OVERVIEW -->',serviceOverview({home:true})).replace('<!-- APPOINTMENT_CTA -->',closing);
+html=html.replace('<!-- CLINIC_GALLERY -->',clinicGallery()).replace('<!-- SERVICE_OVERVIEW -->',serviceOverview({home:true})).replace('<!-- GOOGLE_FEEDBACK -->',googleFeedbackLink()).replace('<!-- APPOINTMENT_CTA -->',closing);
 const rawHtml=html;
 assertClinicLocation(rawHtml,{requireMap:true});
 const sectionSource=rawHtml+'\n'+pageSections;
@@ -49,8 +49,9 @@ await writeFile('public/index.html',html);
 console.log(`Built single-file website: ${Math.round(Buffer.byteLength(html)/1024)} KiB. Fonts, Three.js, graphics and styles are embedded.`);
 
 // Dedicated pages keep the established visual language and factual content.
-const interiorBundle=await build({absWorkingDir:process.cwd(),entryPoints:['src/interior.js'],bundle:true,minify:true,write:false,format:'iife',target:['es2020'],legalComments:'inline'});
-const interiorScript=interiorBundle.outputFiles[0].text.replaceAll('</script','<\\/script');
+const interiorScript=js.outputFiles[0].text.replaceAll('</script','<\\/script');
+// Doctors are part of the homepage rather than a separate generated page.
+for(const dir of ['dist','public'])await rm(`${dir}/doctors`,{recursive:true,force:true});
 const prelude=rawHtml.slice(rawHtml.indexOf('<a class="skip"'),rawHtml.indexOf('<main id="main">'));
 const footer=rawHtml.match(/<footer>[\s\S]*?<\/footer>/)?.[0];
 const contact=rawHtml.match(/<dialog id="contact-dialog"[\s\S]*?<\/dialog>/)?.[0];

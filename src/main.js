@@ -1,24 +1,24 @@
 import {setupGallery} from './gallery.js';
 import {setupNavigation} from './navigation.js';
+import {setupPageRouting} from './page-routing.js';
 import {placeContactDock} from './dock-placement.js';
 import * as THREE from 'three';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const {navLinks}=setupNavigation();
+const navigation=setupNavigation();
 document.getElementById('year').textContent = new Date().getFullYear();
 // The current chapter is underlined as visitors move down the homepage.
 const sectionToNav={
   home:'home','vision-mission':'direction',about:'about',doctors:'doctors','meet-akash':'doctors','meet-deepa':'doctors','care-philosophy':'about',services:'services',
   clinic:'infrastructure',visit:'contact-us'
 };
-const navTargets=[...document.querySelectorAll('main section[id]')]
-  .map(section=>[section,sectionToNav[section.id]]).filter(([,nav])=>nav);
+let navTargets=[];
 const navItems=[...document.querySelectorAll('.nav-links [data-nav]')];
 let navFrame=0;
 function updateActiveNav(){
-  navFrame=0;let current='';const line=(document.querySelector('.header').getBoundingClientRect().bottom+36);
+  navFrame=0;let current=document.body.dataset.page?.split('/')[0]||'home';const line=(document.querySelector('.header').getBoundingClientRect().bottom+36);
   for(const [section,nav] of navTargets)if(section.getBoundingClientRect().top<=line)current=nav;
   for(const link of navItems){if(link.dataset.nav===current)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');}
 }
@@ -51,9 +51,13 @@ function openContact(mode, treatment, comfort = '') {
   document.getElementById('booking-status').textContent = 'Your request opens in WhatsApp for you to send. The clinic will confirm your appointment.';
   dialog.showModal();dialog.querySelector('.booking-body').scrollTop=0; document.body.classList.add('modal-open');
 }
-document.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => openContact('book', b.dataset.care, b.dataset.comfort || '')));
-document.querySelectorAll('[data-whatsapp]').forEach(b => b.addEventListener('click', () => openContact('whatsapp')));
-document.querySelectorAll('[data-treatment]').forEach(b => b.addEventListener('click', () => openContact('treatment', b.dataset.treatment)));
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-book],[data-whatsapp],[data-treatment]');
+ if(!button)return;
+ if(button.hasAttribute('data-book'))openContact('book',button.dataset.care,button.dataset.comfort||'');
+ else if(button.hasAttribute('data-whatsapp'))openContact('whatsapp');
+ else openContact('treatment',button.dataset.treatment);
+});
 document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('close', () => document.body.classList.remove('modal-open'));
 dialog.addEventListener('click', e => { const r = dialog.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close(); });
@@ -80,13 +84,26 @@ setupGallery();
 
 const dock=document.querySelector('.contact-dock');
 placeContactDock(dock);
-if('IntersectionObserver' in window){new IntersectionObserver(entries=>{const show=!entries[0].isIntersecting;dock.hidden=!show;document.body.classList.toggle('dock-visible',show);},{threshold:0}).observe(document.querySelector('.hero'));}else if(dock){dock.hidden=false;document.body.classList.add('dock-visible');}
-
-if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+let dockObserver=null,revealObserver=null;
+function activatePage(){
+ dockObserver?.disconnect();revealObserver?.disconnect();
+ navTargets=[...document.querySelectorAll('main section[id]')]
+  .map(section=>[section,sectionToNav[section.id]]).filter(([,nav])=>nav);
+ if(document.body.dataset.page)navTargets=[];
+ updateActiveNav();
+ const cover=document.querySelector('.hero,.page-cover');
+ if(cover&&'IntersectionObserver' in window){
+  dockObserver=new IntersectionObserver(entries=>{const show=!entries[0].isIntersecting;dock.hidden=!show;document.body.classList.toggle('dock-visible',show);},{threshold:0});
+  dockObserver.observe(cover);
+ }else{dock.hidden=false;document.body.classList.add('dock-visible');}
+ if(!reducedMotion.matches&&'IntersectionObserver' in window){
   document.documentElement.classList.add('js-motion');
-  const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('waiting'); e.target.classList.add('visible'); observer.unobserve(e.target); } }), { threshold: .08 });
-  document.querySelectorAll('.reveal').forEach(el => { el.classList.add('waiting'); observer.observe(el); });
+  revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('waiting');e.target.classList.add('visible');revealObserver.unobserve(e.target);}}),{threshold:.08});
+  document.querySelectorAll('main .reveal:not(.visible)').forEach(el=>{el.classList.add('waiting');revealObserver.observe(el);});
+ }
+ setupTooth();
 }
+setupPageRouting({activatePage,closeNavigation:()=>navigation.close(false)});
 
 // A continuous implicit-surface molar: a rounded crown, four cusps and three curved roots.
 // Smooth unions avoid the seams of assembling separate primitive meshes.
@@ -133,7 +150,10 @@ function createMolar(material) {
   return mesh;
 }
 
+function setupTooth(){
 const stage=document.querySelector('.tooth-stage');
+if(!stage||stage.dataset.initialized)return;
+stage.dataset.initialized='true';
 const host=document.getElementById('tooth-canvas');
 const motionButton=document.getElementById('motion-toggle');
 try {
@@ -189,7 +209,7 @@ try {
   window.addEventListener('blur',resetPointer);
   const visibilityObserver=new IntersectionObserver(es=>{visible=es[0].isIntersecting;},{threshold:0});visibilityObserver.observe(stage);
   document.addEventListener('visibilitychange',()=>{last=0;});
-  function frame(now){requestAnimationFrame(frame);const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(!visible||document.hidden)return;
+  function frame(now){requestAnimationFrame(frame);const dt=last?Math.min((now-last)/1000,.05):0;last=now;if(!host.isConnected||!visible||document.hidden)return;
     if(!manualPause&&!reducedMotion.matches){
       rotation+=dt*Math.PI*2/20;
       const ease=1-Math.exp(-dt*6);
@@ -205,4 +225,6 @@ try {
 } catch(error) {
   host.replaceChildren(); motionButton.hidden=true;
   console.warn('3D rendering unavailable. Showing the porcelain tooth illustration.',error);
+}
+
 }
