@@ -22,8 +22,8 @@ export function setupNavigation(){
    cancelAnimations();finishClose?.();closing=null;finishClose=null;
   };
   if(reduced.matches){finish();return pending;}
-  const drawer=navLinks.animate([{transform:'translateX(0)'},{transform:'translateX(-102%)'}],{duration:300,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
-  const shade=scrim.animate([{opacity:1},{opacity:0}],{duration:280,easing:'ease',fill:'forwards'});
+  const drawer=navLinks.animate([{transform:'translateX(0)'},{transform:'translateX(-102%)'}],{duration:260,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+  const shade=scrim.animate([{opacity:1},{opacity:0}],{duration:240,easing:'ease',fill:'forwards'});
   animations=[drawer,shade];drawer.finished.then(finish).catch(()=>{});
   return pending;
  };
@@ -35,8 +35,8 @@ export function setupNavigation(){
   navToggle.setAttribute('aria-expanded','true');
   navToggle.setAttribute('aria-label','Close navigation');
   if(!reduced.matches)animations=[
-   navLinks.animate([{transform:'translateX(-102%)'},{transform:'translateX(0)'}],{duration:360,easing:'cubic-bezier(.2,.75,.25,1)'}),
-   scrim.animate([{opacity:0},{opacity:1}],{duration:300,easing:'ease'})
+   navLinks.animate([{transform:'translateX(-102%)'},{transform:'translateX(0)'}],{duration:320,easing:'cubic-bezier(.2,.75,.25,1)'}),
+   scrim.animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease'})
   ];
   closeButton.focus({preventScroll:true});
  };

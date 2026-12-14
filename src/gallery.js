@@ -25,5 +25,5 @@ export function setupGallery(){
  });
  dialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');opener?.focus({preventScroll:true});});
  dialog.addEventListener('click',event=>{const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();});
- show(0);
+ // Fetch the full photograph only when the viewer is opened.
 }

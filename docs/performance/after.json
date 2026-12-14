@@ -1,0 +1,218 @@
+{
+  "pages": {
+    "index.html": {
+      "bytes": 31582,
+      "gzip": 9435,
+      "brotli": 7756
+    },
+    "blogs/index.html": {
+      "bytes": 17245,
+      "gzip": 5748,
+      "brotli": 4672
+    },
+    "services/index.html": {
+      "bytes": 16219,
+      "gzip": 5358,
+      "brotli": 4363
+    },
+    "contact-us/index.html": {
+      "bytes": 16333,
+      "gzip": 5464,
+      "brotli": 4536
+    }
+  },
+  "fragments": {
+    "/": {
+      "bytes": 19451,
+      "gzip": 5784,
+      "brotli": 4748
+    },
+    "/about/": {
+      "bytes": 4620,
+      "gzip": 1696,
+      "brotli": 1333
+    },
+    "/services/": {
+      "bytes": 3977,
+      "gzip": 1301,
+      "brotli": 1019
+    },
+    "/infrastructure/": {
+      "bytes": 4843,
+      "gzip": 1407,
+      "brotli": 1111
+    },
+    "/contact/": {
+      "bytes": 2915,
+      "gzip": 1118,
+      "brotli": 886
+    },
+    "/contact-us/": {
+      "bytes": 4079,
+      "gzip": 1639,
+      "brotli": 1356
+    },
+    "/blogs/": {
+      "bytes": 4977,
+      "gzip": 1721,
+      "brotli": 1321
+    },
+    "/services/prevent/": {
+      "bytes": 2987,
+      "gzip": 1173,
+      "brotli": 908
+    },
+    "/services/restore/": {
+      "bytes": 2960,
+      "gzip": 1172,
+      "brotli": 903
+    },
+    "/services/rehabilitate/": {
+      "bytes": 3111,
+      "gzip": 1240,
+      "brotli": 962
+    },
+    "/services/enhance/": {
+      "bytes": 3052,
+      "gzip": 1214,
+      "brotli": 929
+    },
+    "/blogs/dental-implant-loading-research/": {
+      "bytes": 7626,
+      "gzip": 2777,
+      "brotli": 2136
+    },
+    "/blogs/crown-or-filling-after-root-canal/": {
+      "bytes": 7450,
+      "gzip": 2776,
+      "brotli": 2136
+    },
+    "/blogs/electric-versus-manual-toothbrush-research/": {
+      "bytes": 7426,
+      "gzip": 2742,
+      "brotli": 2094
+    },
+    "/blogs/floss-interdental-brushes-research/": {
+      "bytes": 7628,
+      "gzip": 2789,
+      "brotli": 2156
+    },
+    "/blogs/dental-check-up-intervals-research/": {
+      "bytes": 7378,
+      "gzip": 2754,
+      "brotli": 2088
+    }
+  },
+  "assets": {
+    "akash-portrait-1ef2dec702f7.webp": {
+      "bytes": 12330,
+      "gzip": 12353,
+      "brotli": 12334
+    },
+    "brand-mark-4a307e2b3714.png": {
+      "bytes": 46569,
+      "gzip": 46379,
+      "brotli": 46313
+    },
+    "brand-tagline-71586cef8fef.png": {
+      "bytes": 52202,
+      "gzip": 51724,
+      "brotli": 51641
+    },
+    "brand-wordmark-e6f49cb5616e.png": {
+      "bytes": 96531,
+      "gzip": 95804,
+      "brotli": 95631
+    },
+    "entrance-860bf3734cbd.webp": {
+      "bytes": 80208,
+      "gzip": 80251,
+      "brotli": 80213
+    },
+    "font-1-b0ae3e89a7d3.ttf": {
+      "bytes": 48280,
+      "gzip": 26376,
+      "brotli": 22049
+    },
+    "font-2-376427b53221.ttf": {
+      "bytes": 48308,
+      "gzip": 26751,
+      "brotli": 22302
+    },
+    "font-3-b79a2ea7a38f.ttf": {
+      "bytes": 48280,
+      "gzip": 26256,
+      "brotli": 21998
+    },
+    "font-4-c3c6d103fb2c.ttf": {
+      "bytes": 85028,
+      "gzip": 49213,
+      "brotli": 42187
+    },
+    "font-5-3eb6cf0a14fe.ttf": {
+      "bytes": 71580,
+      "gzip": 40741,
+      "brotli": 34873
+    },
+    "founder-akash-equipment-f18e4c448d09.webp": {
+      "bytes": 173192,
+      "gzip": 173265,
+      "brotli": 173197
+    },
+    "founder-deepa-concept-b951b36b2895.webp": {
+      "bytes": 136722,
+      "gzip": 136785,
+      "brotli": 136727
+    },
+    "founder-story-wide-93e5a9572112.webp": {
+      "bytes": 93362,
+      "gzip": 93410,
+      "brotli": 93367
+    },
+    "licenses-a81649fdbb84.txt": {
+      "bytes": 9987,
+      "gzip": 2616,
+      "brotli": 1854
+    },
+    "lounge-a253f45ddabd.webp": {
+      "bytes": 102444,
+      "gzip": 102497,
+      "brotli": 102449
+    },
+    "main-JWGXUT6Y.js": {
+      "bytes": 15105,
+      "gzip": 5551,
+      "brotli": 4743
+    },
+    "molar-ad480212eb43.bin": {
+      "bytes": 347480,
+      "gzip": 169802,
+      "brotli": 130663
+    },
+    "reception-b49c2250eed5.webp": {
+      "bytes": 82576,
+      "gzip": 82624,
+      "brotli": 82581
+    },
+    "site-3f222d5ced08.css": {
+      "bytes": 129641,
+      "gzip": 25966,
+      "brotli": 21915
+    },
+    "tooth-ZXD2DL5S.js": {
+      "bytes": 555608,
+      "gzip": 138808,
+      "brotli": 114565
+    },
+    "treatment-room-b121c6d5f67c.webp": {
+      "bytes": 103692,
+      "gzip": 103514,
+      "brotli": 103697
+    },
+    "waiting-area-458f5385acf4.webp": {
+      "bytes": 106566,
+      "gzip": 106619,
+      "brotli": 106571
+    }
+  }
+}

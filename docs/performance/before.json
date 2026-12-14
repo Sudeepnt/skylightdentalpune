@@ -1,0 +1,22 @@
+{
+  "index.html": {
+    "bytes": 4211285,
+    "gzip": 2702072,
+    "brotli": 1409350
+  },
+  "blogs/index.html": {
+    "bytes": 2600272,
+    "gzip": 1491750,
+    "brotli": 937765
+  },
+  "services/index.html": {
+    "bytes": 2723696,
+    "gzip": 1585581,
+    "brotli": 1030185
+  },
+  "contact-us/index.html": {
+    "bytes": 2706281,
+    "gzip": 1572670,
+    "brotli": 936163
+  }
+}
