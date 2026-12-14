@@ -1,7 +1,8 @@
 import {clinicMapsUrl} from './clinic-location.js';
 
 export function googleFeedbackLink(){
- return `<section class="google-reviews section" id="reviews" aria-labelledby="google-reviews-title"><div class="container google-reviews-layout"><div class="google-reviews-copy"><p class="eyebrow">PUBLIC FEEDBACK</p><h2 id="google-reviews-title">Skylight Dental Centre<br><em>on Google.</em></h2><p>View the clinic’s Google profile and read publicly shared reviews.</p></div><a class="button outline" href="${clinicMapsUrl}" target="_blank" rel="noopener noreferrer" aria-label="View Skylight Dental Centre’s Google profile and reviews (opens in a new tab)">View profile &amp; reviews <span aria-hidden="true">↗</span></a></div></section>`;
+ const stars=Array.from({length:5},()=>'<svg viewBox="0 0 24 24" focusable="false"><path d="m12 3 2.78 5.64L21 9.55l-4.5 4.39 1.06 6.2L12 17.21l-5.56 2.93 1.06-6.2L3 9.55l6.22-.91L12 3Z"/></svg>').join('');
+ return `<section class="google-reviews section" id="reviews" aria-labelledby="google-reviews-title"><div class="container google-reviews-layout"><div class="google-reviews-copy"><p class="eyebrow">PUBLIC FEEDBACK</p><h2 id="google-reviews-title">Skylight Dental Centre<br><em>on Google.</em></h2><p>View the clinic’s Google profile and read publicly shared reviews.</p><span class="feedback-stars" aria-hidden="true">${stars}</span></div><a class="button outline" href="${clinicMapsUrl}" target="_blank" rel="noopener noreferrer" aria-label="View Skylight Dental Centre’s Google profile and reviews (opens in a new tab)">View profile &amp; reviews <span aria-hidden="true">↗</span></a></div></section>`;
 }
 
 export const serviceGroups=[

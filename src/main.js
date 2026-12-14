@@ -15,7 +15,7 @@ const sectionToNav={
   clinic:'infrastructure',visit:'contact-us'
 };
 let navTargets=[];
-const navItems=[...document.querySelectorAll('.nav-links [data-nav]')];
+const navItems=[...document.querySelectorAll('.site-menu [data-nav],.desktop-links [data-nav]')];
 let navFrame=0;
 function updateActiveNav(){
   navFrame=0;let current=document.body.dataset.page?.split('/')[0]||'home';const line=(document.querySelector('.header').getBoundingClientRect().bottom+36);
