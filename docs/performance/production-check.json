@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-14",
+  "commit": "2539141",
+  "routes": [
+    {
+      "route": "/",
+      "status": 200,
+      "bytes": 31582
+    },
+    {
+      "route": "/about/",
+      "status": 200,
+      "bytes": 16872
+    },
+    {
+      "route": "/services/",
+      "status": 200,
+      "bytes": 16219
+    },
+    {
+      "route": "/infrastructure/",
+      "status": 200,
+      "bytes": 17021
+    },
+    {
+      "route": "/contact/",
+      "status": 200,
+      "bytes": 15201
+    },
+    {
+      "route": "/contact-us/",
+      "status": 200,
+      "bytes": 16333
+    },
+    {
+      "route": "/blogs/",
+      "status": 200,
+      "bytes": 17245
+    },
+    {
+      "route": "/services/prevent/",
+      "status": 200,
+      "bytes": 15277
+    },
+    {
+      "route": "/services/restore/",
+      "status": 200,
+      "bytes": 15250
+    },
+    {
+      "route": "/services/rehabilitate/",
+      "status": 200,
+      "bytes": 15401
+    },
+    {
+      "route": "/services/enhance/",
+      "status": 200,
+      "bytes": 15342
+    },
+    {
+      "route": "/blogs/dental-implant-loading-research/",
+      "status": 200,
+      "bytes": 19824
+    },
+    {
+      "route": "/blogs/crown-or-filling-after-root-canal/",
+      "status": 200,
+      "bytes": 19648
+    },
+    {
+      "route": "/blogs/electric-versus-manual-toothbrush-research/",
+      "status": 200,
+      "bytes": 19624
+    },
+    {
+      "route": "/blogs/floss-interdental-brushes-research/",
+      "status": 200,
+      "bytes": 19826
+    },
+    {
+      "route": "/blogs/dental-check-up-intervals-research/",
+      "status": 200,
+      "bytes": 19576
+    }
+  ],
+  "headers": [
+    {
+      "asset": "/static/page-2b36afbaec1e.json",
+      "status": 200,
+      "cache": "public, max-age=31536000, immutable",
+      "robots": "noindex"
+    },
+    {
+      "asset": "/static/main-JWGXUT6Y.js",
+      "status": 200,
+      "cache": "public, max-age=31536000, immutable",
+      "robots": null
+    },
+    {
+      "asset": "/static/site-3f222d5ced08.css",
+      "status": 200,
+      "cache": "public, max-age=31536000, immutable",
+      "robots": null
+    },
+    {
+      "asset": "/static/molar-ad480212eb43.bin",
+      "status": 200,
+      "cache": "public, max-age=31536000, immutable",
+      "robots": null
+    }
+  ]
+}

@@ -61,3 +61,30 @@ One sample, on the live domain before deployment.
 Browser transfer compression is negotiated by Vercel and can differ from the
 local gzip/Brotli estimates in before.json and after.json. The JSON files record
 reproducible payload sizes; network samples also include transport overhead.
+
+## Production verification after deployment
+
+All 16 routes served the new build at www.skylightdentalcentre.com. The shared
+script, stylesheet, molar geometry and navigation fragment returned HTTP 200
+and `public, max-age=31536000, immutable`. Content fragments additionally return
+`X-Robots-Tag: noindex`. The live map visibly identified Skylight Dental Centre,
+Dr. Akash Shetty and Dr. Deepa Shetty at the verified Madhukunj address.
+See production-check.json for the HTTP checks.
+
+With the same 150 ms / 200,000 B/s network emulation and disabled browser cache,
+one direct Blogs load transferred 6,363 B of HTML, reached DOMContentLoaded at
+970.5 ms and completed the load event at 2,654.1 ms. First contentful paint was
+1,016 ms. Only the 15 KB shared runtime was requested; no 3D module was loaded.
+
+The Services content request transferred 1,647 B. The first request after changing
+network emulation took 10,510 ms, of which 10,181 ms elapsed before requestStart.
+Another first request after changing emulation showed the same roughly 10-second
+connection wait. These are retained as outliers rather than presented as fast
+results. A consecutive Restore → Enhance content request under the same throttle
+transferred 1,552 B in 327.1 ms, with 2.7 ms before requestStart. An unthrottled
+Prevent content request transferred 1,517 B in 282.2 ms. These samples illustrate
+that connection setup can still dominate despite the much smaller content.
+
+Network emulation and cache overrides were reset after testing. The page's own
+fonts, logo, text and original tooth size are unchanged. No field Core Web Vitals
+or Lighthouse score is claimed by this report.
