@@ -180,3 +180,5 @@ body:not([data-page])>main>:is(#vision-mission,#care-philosophy,#about,#reviews)
 }
 
 .feedback-stars{display:flex;gap:7px;align-items:center;margin-top:18px;color:#87939b}.feedback-stars svg{display:block;width:23px;height:23px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+
+.research-card .research-read-link{display:inline-flex;align-items:center;gap:7px;color:#2f6690;font-weight:600;text-decoration:underline;text-underline-offset:3px}.research-read-link:hover{color:#214e70}
